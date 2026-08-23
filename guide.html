@@ -5,22 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VPN使用教程</title>
 <style>
-body{font-family:sans-serif;background:#f5f7fa;margin:0;padding:20px;line-height:1.7}
-.container{max-width:980px;margin:auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-h1,h2,h3{line-height:1.3}
-h1{margin-top:0}
-.btn{display:inline-block;padding:8px 14px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;margin-right:10px}
-.lang{margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px}
+:root{
+  --accent:#2563eb;
+  --accent-dark:#1d4ed8;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+*{box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  margin:0;
+  padding:0 16px 40px;
+  line-height:1.8;
+  font-size:16px;
+}
+.container{max-width:900px;margin:24px auto;background:var(--card);padding:36px 40px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+h1,h2,h3{line-height:1.4;font-weight:700;color:#111827}
+h1{margin:0 0 20px;font-size:1.7em;padding-bottom:14px;border-bottom:2px solid var(--border)}
+h2{font-size:1.25em;margin:0 0 12px;padding-top:4px}
+.section h2{display:flex;align-items:center;gap:8px}
+h3{font-size:1.05em;color:var(--accent-dark)}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+ol,ul{padding-left:1.4em;margin:10px 0}
+li{margin-bottom:8px}
+
+/* 頂部語言切換列：置頂常駐，方便隨時切換 */
+.lang{
+  position:sticky;top:0;z-index:10;
+  margin:0 -40px 24px;
+  padding:14px 40px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(6px);
+  display:flex;flex-wrap:wrap;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.btn{
+  display:inline-block;padding:8px 16px;border-radius:8px;
+  background:var(--accent);color:#fff;text-decoration:none;
+  font-size:.92em;transition:background .15s ease;
+}
+.btn:hover{background:var(--accent-dark)}
+.btn.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.secondary:hover{background:#eff6ff}
+
 .hidden{display:none}
-video{width:100%;margin:10px 0;border-radius:8px;background:#000}
-.icon{width:18px;height:18px;vertical-align:middle;object-fit:contain}
-.section{margin:26px 0}
-.warning{background:#fff7e6;border-left:5px solid #f59e0b;padding:14px 16px;border-radius:8px}
+
+/* 影片自適應容器，避免在手機上超出版面 */
+.video-wrap{position:relative;width:100%;padding-top:56.25%;margin:14px 0;border-radius:10px;overflow:hidden;background:#000}
+.video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
+.icon{
+  width:20px;height:20px;vertical-align:-5px;object-fit:contain;
+  margin:0 2px;border-radius:4px;background:#eef2ff;padding:2px;
+}
+
+.section{margin:34px 0;padding-top:8px;border-top:1px dashed var(--border)}
+.section:first-of-type{border-top:none}
+
+.tutorial-box{border:1px solid var(--border);background:#fafbfc;padding:16px 18px;border-radius:10px;margin:14px 0}
+.tutorial-box h3{margin-top:0}
+
+.warning{background:#fff7e6;border-left:5px solid #f59e0b;padding:16px 18px;border-radius:8px}
+.warning p:last-child{margin-bottom:0}
+
+/* 目錄導覽，方便快速跳到需要的作業系統章節 */
+.toc{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:0 0 24px}
+.toc summary{cursor:pointer;font-weight:700;color:var(--accent-dark)}
+.toc ul{margin:10px 0 0;padding-left:1.2em;columns:2;column-gap:24px}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+@media (max-width:640px){
+  .container{padding:22px 18px;margin:12px auto;border-radius:10px}
+  .lang{margin:0 -18px 20px;padding:12px 18px}
+  .toc ul{columns:1}
+}
 </style>
 <script>
 function switchLang(lang){
  document.getElementById('trad').classList.toggle('hidden',lang!=='trad');
  document.getElementById('simp').classList.toggle('hidden',lang!=='simp');
+ document.getElementById('btn-trad').classList.toggle('secondary',lang!=='trad');
+ document.getElementById('btn-simp').classList.toggle('secondary',lang!=='simp');
+ window.scrollTo({top:0,behavior:'instant'});
 }
 </script>
 </head>
@@ -28,14 +101,31 @@ function switchLang(lang){
 <div class="container">
 
 <div class="lang">
-<a class="btn" href="#" onclick="switchLang('trad');return false;">正體</a>
-<a class="btn" href="#" onclick="switchLang('simp');return false;">简体</a>
-<a class="btn" href="index.html">返回主頁面</a>
+<a id="btn-trad" class="btn" href="#" onclick="switchLang('trad');return false;">正體</a>
+<a id="btn-simp" class="btn secondary" href="#" onclick="switchLang('simp');return false;">简体</a>
+<a class="btn secondary" href="index.html">返回主頁面</a>
 </div>
 
 <!-- 繁體 -->
 <div id="trad">
 <h1>VPN使用教程</h1>
+
+<details class="toc">
+<summary>📑 目錄（點擊展開／收合）</summary>
+<ul>
+<li><a href="#trad-huawei">二、華為手機注意事項</a></li>
+<li><a href="#trad-campus">三、大學校園網注意事項</a></li>
+<li><a href="#trad-social">四、公共社群媒體注意事項</a></li>
+<li><a href="#trad-priority">五、安全與隱私建議</a></li>
+<li><a href="#trad-android">Android 設定教學</a></li>
+<li><a href="#trad-windows">Windows 設定教學</a></li>
+<li><a href="#trad-linux">Linux 設定教學</a></li>
+<li><a href="#trad-ios">iOS/iPadOS 設定教學</a></li>
+<li><a href="#trad-macos">macOS 設定教學</a></li>
+<li><a href="#trad-arch">安裝包架構指南</a></li>
+<li><a href="#trad-mode">出站模式說明</a></li>
+</ul>
+</details>
 
 <div class="warning">
 <p>⚠️重要提示：根據網路上的一些資料說明，中共的「國家反詐中心」應用程式可能具有監測手機上的VPN並自動通報警方的功能。</p>
@@ -44,22 +134,22 @@ function switchLang(lang){
 <p>因此，我強烈建議不要在安裝有「國家反詐中心」的裝置上使用VPN，即使不使用VPN，也應卸載「國家反詐中心」。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-huawei">
 <h2>二、不要在華為手機上使用VPN，尤其是在運行HarmonyOS的新款裝置上。</h2>
 <p>HarmonyOS和Android相比，是一個閉源的系統(OpenHarmony實際上是於前者不同的系統)，這就意味著其代碼無法被審計是否存在監視後門等，並且還有一個非常關鍵的因素：華為是一家和中共有極其密切關連的企業。因此，縱上所述，在華為裝置上使用VPN風險極高，其他的中國品牌中國版本(在中國大陸販售的機器)同樣如此，只是華為的風險相對較高，如果可以的話，建議將手機刷機到同款手機的國際板韌體或直接購買國際板的手機(也建議不要購買中國品牌手機的國際版本)。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-campus">
 <h2>三、不要在大學校園網(中國大陸)網路環境下使用VPN。</h2>
 <p>原因非常簡單：絕大部分的中國高校均在均在校園網路系統中，均安裝了特殊的網路流量檢查系統，其會重點識別出Vmess、Shadowsocks、ShadowsocksR等VPN協議常用的流量模式，並且校園網是與使用者的學生身分高度綁定的，目前根據網路上的一些內容，已有不少因在校園網使用VPN而導致收到學校提醒甚至被輔導員約談等的案例發生。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-social">
 <h2>四、當無法保證自身隱密性時，永遠不要在公共社群媒體上發表過多內容。</h2>
 <p>我可以用一個非常言簡易骸來解釋為什麼：樹大招風。具體來說就是如果你的關注度越高，警方對你的關注度同樣越高，之後的事情就不需要我多說了。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-priority">
 <h2>五、永遠將自己的安全與隱私放在第一位，而不是方便性。</h2>
 <p>如上所述，此處無需再過多解釋，此處給出的幾點建議，如果可以的話，盡量做到以下幾點，能大大提高您的隱私性，此處將不做過多解釋：</p>
 <ol>
@@ -69,10 +159,10 @@ function switchLang(lang){
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="trad-android">
 <h2>Android</h2>
 <p>此處以FlClash做演示。</p>
-  <div style="border:1px solid #ccc; padding:15px; border-radius:8px;">
+  <div class="tutorial-box">
     <h3>Android</h3>
     <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Android.mkv" target="_blank">點我觀看</a></p>
   </div>
@@ -80,16 +170,16 @@ function switchLang(lang){
 <li>安裝FlClash（如何選擇安裝包的教程已附於最後處）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
 <li>選擇「URL」，貼上訂閱鏈接。</li>
-<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
-<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/ttart.png" alt="Start"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處），並同意VPN請求。</li>
+<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
+<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處），並同意VPN請求。</li>
 <li>訪問Google（www.google.com），檢查VPN是否正常運作。</li>
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="trad-windows">
 <h2>Windows</h2>
 <p>此處以FlClash做演示。</p>
-  <div style="border:1px solid #ccc; padding:15px; border-radius:8px;">
+  <div class="tutorial-box">
     <h3>Windows</h3>
     <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Windows.mkv" target="_blank">點我觀看</a></p>
   </div>
@@ -97,8 +187,8 @@ function switchLang(lang){
 <li>安裝FlClash。（如何選擇軟體包已經附於最後處。）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
 <li>選擇「URL」，貼上訂閱鏈接。</li>
-<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
-<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
+<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
+<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
 <li>訪問Google（www.google.com），檢查VPN是否正常運作。</li>
 </ol>
 
@@ -107,10 +197,10 @@ function switchLang(lang){
 <p><strong>虛擬網卡：</strong>再系統內創建一個虛擬的網卡，可以強制所有流量均必須通過Clash出站，但在部分系統上可能無法正常使用。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-linux">
 <h2>Linux</h2>
 <p>此處以Ubuntu+FlClash做演示，其他發行版同樣類似，請根據自己的發行版下載對應的安裝包。</p>
-  <div style="border:1px solid #ccc; padding:15px; border-radius:8px;">
+  <div class="tutorial-box">
     <h3>Ubuntu</h3>
     <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Ubuntu.mkv" target="_blank">點我觀看</a></p>
   </div>
@@ -118,8 +208,8 @@ function switchLang(lang){
 <li>安裝FlClash。（如何選擇軟體包已經附於最後處。）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
 <li>選擇「URL」，貼上訂閱鏈接。</li>
-<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
-<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
+<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
+<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
 <li>訪問Google（www.google.com），檢查VPN是否正常運作。</li>
 </ol>
 
@@ -128,7 +218,7 @@ function switchLang(lang){
 <p><strong>虛擬網卡：</strong>再系統內創建一個虛擬的網卡，可以強制所有流量均必須通過Clash出站，但在部分系統上可能無法正常使用。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-ios">
 <h2>iOS/iPadOS</h2>
 <p>由於本人沒有運行iOS的裝置，只能在此貼上GitHub bannedbook/fanqiang/ios/shadowrocket.md中適合本站的內容，並且針對本站特性稍作更改，在此鄭重感謝原作者的辛苦奉獻！</p>
 <h3>Shadowrocket小火箭配置使用教學課程</h3>
@@ -143,20 +233,20 @@ function switchLang(lang){
 <p>取得節點後，點選選取一個節點，然後點介面右上角的"未連接"開關，即可開啟VPN連線自由上網。</p>
 </div>
 
-<div class="section">
+<div class="section" id="trad-macos">
 <h2>macOS</h2>
 <p>此處以FlClash做演示。</p>
 <ol>
 <li>安裝FlClash。（如何選擇軟體包已經附於最後處。）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
 <li>選擇「URL」，貼上訂閱鏈接。</li>
-<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
-<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
+<li>點擊下方欄內的「代理」，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，測試節點延遲，並選擇自己所需的節點。如果節點顯示Timeout即爲無法聯通，請勿選擇。</li>
+<li>回到下方欄內「儀表盤」，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按鈕，並根據需要選擇出站模式（如何選擇已經附於最後處）、並根據需要打開系統代理、虛擬網卡。</li>
 <li>訪問Google（www.google.com），檢查VPN是否正常運作。</li>
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="trad-arch">
 <h2>各安裝包架構、適用指南</h2>
 <h3>Android：</h3>
 <ul>
@@ -174,7 +264,7 @@ function switchLang(lang){
 </ul>
 </div>
 
-<div class="section">
+<div class="section" id="trad-mode">
 <h2>不同的出站模式有什麼區別？</h2>
 <ul>
 <li><strong>規則：</strong>按照GeoIP、自定義規則等，自動匹配需要通過代理的網站、IP。</li>
@@ -189,6 +279,23 @@ function switchLang(lang){
 <div id="simp" class="hidden">
 <h1>VPN使用教程</h1>
 
+<details class="toc">
+<summary>📑 目录（点击展开／收合）</summary>
+<ul>
+<li><a href="#simp-huawei">二、华为手机注意事项</a></li>
+<li><a href="#simp-campus">三、大学校园网注意事项</a></li>
+<li><a href="#simp-social">四、公共社交媒体注意事项</a></li>
+<li><a href="#simp-priority">五、安全与隐私建议</a></li>
+<li><a href="#simp-android">Android 设置教程</a></li>
+<li><a href="#simp-windows">Windows 设置教程</a></li>
+<li><a href="#simp-linux">Linux 设置教程</a></li>
+<li><a href="#simp-ios">iOS/iPadOS 设置教程</a></li>
+<li><a href="#simp-macos">macOS 设置教程</a></li>
+<li><a href="#simp-arch">安装包架构指南</a></li>
+<li><a href="#simp-mode">出站模式说明</a></li>
+</ul>
+</details>
+
 <div class="warning">
 <p>⚠️重要提示：根据网络上的一些资料说明，中共的“国家反诈中心”应用程序可能具有监测手机上的VPN并自动上报警方的功能。</p>
 <p>即使网络上的内容仅为传言，“国家反诈中心”也是一款由中共开发的应用程序(APP)，同时从其明面上的行为来看，其已经掌握过多的手机权限和收集过多的信息，并且几乎一定会将这些手机信息上传至中共的内部平台。</p>
@@ -196,22 +303,22 @@ function switchLang(lang){
 <p>因此，我强烈建议不要在安装有“国家反诈中心”的装置上使用VPN，即使不使用VPN，也应卸载“国家反诈中心”。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-huawei">
 <h2>二、不要在华为手机上使用VPN，尤其是在运行HarmonyOS的新款设备上。</h2>
 <p>HarmonyOS和Android相比，是一个闭源的系统(OpenHarmony实际上是与前者不同的系统)，这就意味着其代码无法被审计是否存在监视后门等，并且还有一个非常关键的因素：华为是一家和中共有极其密切关联的企业。因此，综上所述，在华为设备上使用VPN风险极高，其他的中国品牌中国版本(在中国大陆发售的机器)同样如此，只是华为的风险相对较高，如果可以的话，建议将手机刷机到同款手机的国际版固件或直接购买国际版的手机(也建议不要购买中国品牌手机的国际版本)。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-campus">
 <h2>三、不要在大学校园网(中国大陆)网络环境下使用VPN。</h2>
 <p>原因非常简单：绝大部分的中国高校均在均在校园网络系统中，均安装了特殊的网络流量检查系统，其会重点识别出Vmess、Shadowsocks、ShadowsocksR等VPN协议常用的流量模式，并且校园网是与用户的学生身份高度绑定的，目前根据网络上的一些内容，已有不少因在校园网使用VPN而导致收到学校提醒甚至被辅导员约谈等的案例发生。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-social">
 <h2>四、当无法保证自身隐秘性时，永远不要在公共社交媒体上发表过多内容。</h2>
 <p>我可以用一个非常言简意赅来解释为什么：树大招风。具体来说就是如果你的关注度越高，警方对你的关注度同样越高，之后的事情就不需要我多说了。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-priority">
 <h2>五、永远将自己的安全与隐私放在第一位，而不是方便性。</h2>
 <p>如上所述，此处无需再过多解释，此处给出的几点建议，如果可以的话，尽量做到以下几点，能大大提高您的隐私性，此处将不做过多解释：</p>
 <ol>
@@ -221,36 +328,36 @@ function switchLang(lang){
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="simp-android">
 <h2>Android</h2>
 <p>此处以FlClash做演示。</p>
-<video controls>
+<div class="video-wrap"><video controls preload="none">
 <source src="files/Android.mkv" type="video/x-matroska">
-您的浏览器不支持影片播放。
-</video>
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安装FlClash（如何选择安装包的教程已附于最后处）</li>
 <li>打开FlClash，选择下方栏内的“配置”，点击右下角的“+”</li>
 <li>选择“URL”，贴上订阅链接。</li>
-<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="files/test.png" alt="Test">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
-<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="files/start.png" alt="Start"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处），并同意VPN请求。</li>
+<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
+<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处），并同意VPN请求。</li>
 <li>访问Google（www.google.com），检查VPN是否正常运作。</li>
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="simp-windows">
 <h2>Windows</h2>
 <p>此处以FlClash做演示。</p>
-<video controls>
+<div class="video-wrap"><video controls preload="none">
 <source src="files/Windows.mkv" type="video/x-matroska">
-您的浏览器不支持影片播放。
-</video>
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安装FlClash。（如何选择软件包已经附于最后处。）</li>
 <li>打开FlClash，选择下方栏内的“配置”，点击右下角的“+”</li>
 <li>选择“URL”，贴上订阅链接。</li>
-<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="files/test.png" alt="Test">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
-<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="files/start.png" alt="Start"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
+<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
+<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
 <li>访问Google（www.google.com），检查VPN是否正常运作。</li>
 </ol>
 
@@ -259,19 +366,19 @@ function switchLang(lang){
 <p><strong>虚拟网卡：</strong>在系统内创建一个虚拟的网卡，可以强制所有流量均必须通过Clash出站，但在部分系统上可能无法正常使用。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-linux">
 <h2>Linux</h2>
 <p>此处以Ubuntu+FlClash做演示，其他发行版同样类似，请根据自己的发行版下载对应的安装包。</p>
-<video controls>
+<div class="video-wrap"><video controls preload="none">
 <source src="files/Ubuntu.mkv" type="video/x-matroska">
-您的浏览器不支持影片播放。
-</video>
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安装FlClash。（如何选择软件包已经附于最后处。）</li>
 <li>打开FlClash，选择下方栏内的“配置”，点击右下角的“+”</li>
 <li>选择“URL”，贴上订阅链接。</li>
-<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="files/test.png" alt="Test">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
-<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="files/start.png" alt="Start"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
+<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
+<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
 <li>访问Google（www.google.com），检查VPN是否正常运作。</li>
 </ol>
 
@@ -280,7 +387,7 @@ function switchLang(lang){
 <p><strong>虚拟网卡：</strong>在系统内创建一个虚拟的网卡，可以强制所有流量均必须通过Clash出站，但在部分系统上可能无法正常使用。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-ios">
 <h2>iOS/iPadOS</h2>
 <p>由于本人没有运行iOS的装置，只能在此贴上GitHub bannedbook/fanqiang/ios/shadowrocket.md中适合本站的内容，并且针对本站特性稍作更改，在此郑重感谢原作者的辛苦奉献！</p>
 <h3>Shadowrocket小火箭配置使用教学课程</h3>
@@ -295,20 +402,20 @@ function switchLang(lang){
 <p>取得节点后，点选选取一个节点，然后点界面右上角的"未连接"开关，即可开启VPN连接自由上网。</p>
 </div>
 
-<div class="section">
+<div class="section" id="simp-macos">
 <h2>macOS</h2>
 <p>此处以FlClash做演示。</p>
 <ol>
 <li>安装FlClash。（如何选择软件包已经附于最后处。）</li>
 <li>打开FlClash，选择下方栏内的“配置”，点击右下角的“+”</li>
 <li>选择“URL”，贴上订阅链接。</li>
-<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="files/test.png" alt="Test">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
-<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="files/start.png" alt="Start"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
+<li>点击下方栏内的“代理”，按下右下角的 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/test.png" alt="Test" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Test]'));">，测试节点延迟，并选择自己所需的节点。如果节点显示Timeout即为无法联通，请勿选择。</li>
+<li>回到下方栏内“仪表盘”，按下右下角 <img class="icon" src="https://freevpn.pykgpp.dpdns.org/files/start.png" alt="Start" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('[Start]'));"> 按钮，并根据需要选择出站模式（如何选择已经附于最后处）、并根据需要打开系统代理、虚拟网卡。</li>
 <li>访问Google（www.google.com），检查VPN是否正常运作。</li>
 </ol>
 </div>
 
-<div class="section">
+<div class="section" id="simp-arch">
 <h2>各安装包架构、适用指南</h2>
 <h3>Android：</h3>
 <ul>
@@ -326,7 +433,7 @@ function switchLang(lang){
 </ul>
 </div>
 
-<div class="section">
+<div class="section" id="simp-mode">
 <h2>不同的出站模式有什么区别？</h2>
 <ul>
 <li><strong>规则：</strong>按照GeoIP、自定义规则等，自动匹配需要通过代理的网站、IP。</li>
