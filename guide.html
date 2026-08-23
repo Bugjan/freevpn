@@ -59,6 +59,17 @@ li{margin-bottom:8px}
 /* 影片自適應容器，避免在手機上超出版面 */
 .video-wrap{position:relative;width:100%;padding-top:56.25%;margin:14px 0;border-radius:10px;overflow:hidden;background:#000}
 .video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.video-wrap.video-loading::after{
+  content:"影片載入中…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#9ca3af;font-size:.9em;pointer-events:none;
+}
+
+/* 內嵌播放失敗時的備援提示（直接連結／新分頁開啟） */
+.video-fallback{
+  margin:14px 0;padding:14px 16px;background:#fff7e6;border:1px solid #f59e0b;
+  border-radius:10px;font-size:.92em;color:#92400e;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.video-fallback a{color:var(--accent-dark);font-weight:700;text-decoration:underline}
 
 .icon{
   width:36px;height:36px;vertical-align:-10px;object-fit:contain;
@@ -100,6 +111,56 @@ function switchLang(lang){
  document.getElementById('btn-simp').classList.toggle('secondary',lang!=='simp');
  window.scrollTo({top:0,behavior:'instant'});
 }
+
+/*
+ 影片內嵌播放備援機制
+ ----------------------------------------------------
+ 背景：影片實際存放於 GitHub（透過 freevpn.pykgpp.dpdns.org/files 代理存取），
+ 直接開啟連結可以播放，但嵌入 <video> 標籤後常會失敗。這通常不是連結本身失效，
+ 而是瀏覽器對「內嵌播放」與「直接導覽」發出的請求方式不同：
+   - 直接開網址：瀏覽器只需一次完整 GET 就能開始播放/下載。
+   - <video> 內嵌播放：瀏覽器會先發送 Range（分段位元組）請求來讀取影片中繼資料、
+     並在播放中持續用 Range 請求做緩衝/拖曳進度。如果中間的代理/CDN沒有正確
+     轉發 Range 標頭、或不支援回傳 206 Partial Content，內嵌播放就會直接失敗，
+     但用瀏覽器直接開啟該連結卻仍然正常。
+ 這段腳本無法修好伺服器本身是否支援 Range，但可以：
+   1) 失敗時自動重新載入一次（涵蓋單純逾時、代理暫時性錯誤等狀況）。
+   2) 若重試後依然失敗，就自動顯示「新分頁直接開啟影片」的備援連結，
+      確保使用者永遠有辦法看到教學影片，不會卡在一片空白或載入圖示。
+*/
+function initVideoFallback(){
+ document.querySelectorAll('.video-wrap video').forEach(function(video){
+  var wrap = video.closest('.video-wrap');
+  var sourceEl = video.querySelector('source');
+  var url = sourceEl ? sourceEl.getAttribute('src') : '';
+  var retried = false;
+
+  function showFallback(){
+   wrap.classList.remove('video-loading');
+   wrap.style.display = 'none';
+   if(wrap.nextElementSibling && wrap.nextElementSibling.classList && wrap.nextElementSibling.classList.contains('video-fallback')) return;
+   var box = document.createElement('div');
+   box.className = 'video-fallback';
+   box.innerHTML = '⚠️ 影片目前無法在頁面內播放（可能是影片主機暫時無法串流），'
+     + '請 <a href="'+url+'" target="_blank" rel="noopener noreferrer">點此於新分頁直接開啟影片</a>。';
+   wrap.insertAdjacentElement('afterend', box);
+  }
+
+  video.addEventListener('error', function(){
+   if(!retried && url){
+    retried = true;
+    wrap.classList.add('video-loading');
+    // 稍待片刻後重新載入一次，因為部分代理對短時間內的重複請求會有速率限制
+    setTimeout(function(){
+     video.load();
+    }, 800);
+    return;
+   }
+   showFallback();
+  });
+ });
+}
+document.addEventListener('DOMContentLoaded', initVideoFallback);
 </script>
 </head>
 <body>
@@ -181,7 +242,7 @@ function switchLang(lang){
 <div class="section" id="trad-android">
 <h2>Android</h2>
 <p>此處以FlClash做演示。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Android.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
@@ -198,7 +259,7 @@ function switchLang(lang){
 <div class="section" id="trad-windows">
 <h2>Windows</h2>
 <p>此處以FlClash做演示。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Windows.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
@@ -225,7 +286,7 @@ function switchLang(lang){
 <div class="section" id="trad-linux">
 <h2>Linux</h2>
 <p>此處以Ubuntu+FlClash做演示，其他發行版同樣類似，請根據自己的發行版下載對應的安裝包。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Ubuntu.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
@@ -379,7 +440,7 @@ function switchLang(lang){
 <div class="section" id="simp-android">
 <h2>Android</h2>
 <p>此处以FlClash做演示。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Android.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
@@ -396,7 +457,7 @@ function switchLang(lang){
 <div class="section" id="simp-windows">
 <h2>Windows</h2>
 <p>此处以FlClash做演示。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Windows.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
@@ -423,7 +484,7 @@ function switchLang(lang){
 <div class="section" id="simp-linux">
 <h2>Linux</h2>
 <p>此处以Ubuntu+FlClash做演示，其他发行版同样类似，请根据自己的发行版下载对应的安装包。</p>
-<div class="video-wrap"><video controls preload="none">
+<div class="video-wrap"><video controls preload="metadata" playsinline referrerpolicy="no-referrer">
 <source src="https://freevpn.pykgpp.dpdns.org/files/Ubuntu.mkv" type="video/x-matroska">
 您的瀏覽器不支持影片播放。
 </video></div>
