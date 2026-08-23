@@ -69,8 +69,6 @@ li{margin-bottom:8px}
 .section{margin:34px 0;padding-top:8px;border-top:1px dashed var(--border)}
 .section:first-of-type{border-top:none}
 
-.tutorial-box{border:1px solid var(--border);background:#fafbfc;padding:16px 18px;border-radius:10px;margin:14px 0}
-.tutorial-box h3{margin-top:0}
 
 .warning{background:#fff7e6;border-left:5px solid #f59e0b;padding:16px 18px;border-radius:8px}
 .warning p:last-child{margin-bottom:0}
@@ -81,6 +79,12 @@ li{margin-bottom:8px}
 .toc ul{margin:10px 0 0;padding-left:1.2em;columns:2;column-gap:24px}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
+
+.compare-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94em}
+.compare-table th,.compare-table td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+.compare-table th{background:#eff6ff;color:var(--accent-dark);font-weight:700}
+.compare-table tbody tr:nth-child(even){background:#fafbfc}
+.table-note{font-size:.9em;color:var(--muted)}
 
 @media (max-width:640px){
   .container{padding:22px 18px;margin:12px auto;border-radius:10px}
@@ -118,6 +122,7 @@ function switchLang(lang){
 <li><a href="#trad-campus">三、大學校園網注意事項</a></li>
 <li><a href="#trad-social">四、公共社群媒體注意事項</a></li>
 <li><a href="#trad-priority">五、安全與隱私建議</a></li>
+<li><a href="#trad-china-tips">六、中國大陸環境補充提醒</a></li>
 <li><a href="#trad-android">Android 設定教學</a></li>
 <li><a href="#trad-windows">Windows 設定教學</a></li>
 <li><a href="#trad-linux">Linux 設定教學</a></li>
@@ -129,25 +134,26 @@ function switchLang(lang){
 </details>
 
 <div class="warning">
-<p>⚠️重要提示：根據網路上的一些資料說明，中共的「國家反詐中心」應用程式可能具有監測手機上的VPN並自動通報警方的功能。</p>
-<p>即使網路上的內容僅為傳言，「國家反詐中心」也是一款由中共開發的應用程式(APP)，同時從其明面上的行為來看，其已經掌握過多的手機權限和收集過多的資訊，並且幾乎一定會將這些手機資訊上傳至中共的內部平台。</p>
-<p>同時，要求使中國民眾的手機上安裝「國家反詐中心」的要求也不再作為政治任務下發，並且在翻牆後常會出現的一些操作(如出現大量跨境流量、和境外的電話號碼產生較多往來)時，可能導致其誤報「正在遭受境外電詐風險」，但在實際防騙用途中，其效用反而往往不理想。</p>
+<p>⚠️重要提示：網路上流傳著一種說法，認為中共的「國家反詐中心」應用程式具有監測手機上的VPN流量並自動通報警方的功能。<strong>需要說明的是，目前並沒有公開的技術文件或官方說明能證實這個具體機制的存在，這部分屬於未經證實的推測，請自行評估可信度，不要照單全收，也不要完全不當一回事。</strong></p>
+<p>撇開VPN偵測的傳言不談，「國家反詐中心」作為一款由中共開發的應用程式(APP)，其索取的權限與收集資訊的行為則是有據可查的事實：包括通訊錄、簡訊、位置、螢幕使用情況等大量敏感權限都在其索取範圍內，並且幾乎可以肯定會將這些資訊上傳至中共的內部平台。</p>
+<p>同時，雖然強制民眾在手機上安裝「國家反詐中心」已不再作為政治任務下發，但翻牆後常見的一些行為（如產生大量跨境流量、與境外電話號碼有較多往來）仍可能觸發其誤報「正在遭受境外電詐風險」；而就實際的防詐用途而言，這款應用的效果反而往往不太理想。</p>
 <p>因此，我強烈建議不要在安裝有「國家反詐中心」的裝置上使用VPN，即使不使用VPN，也應卸載「國家反詐中心」。</p>
 </div>
 
 <div class="section" id="trad-huawei">
 <h2>二、不要在華為手機上使用VPN，尤其是在運行HarmonyOS的新款裝置上。</h2>
-<p>HarmonyOS和Android相比，是一個閉源的系統(OpenHarmony實際上是於前者不同的系統)，這就意味著其代碼無法被審計是否存在監視後門等，並且還有一個非常關鍵的因素：華為是一家和中共有極其密切關連的企業。因此，縱上所述，在華為裝置上使用VPN風險極高，其他的中國品牌中國版本(在中國大陸販售的機器)同樣如此，只是華為的風險相對較高，如果可以的話，建議將手機刷機到同款手機的國際板韌體或直接購買國際板的手機(也建議不要購買中國品牌手機的國際版本)。</p>
+<p>2024年後推出、搭載「HarmonyOS NEXT」（鴻蒙5/6）的新款華為裝置，已經完全脫離Android開源計畫(AOSP)與Linux核心，改用華為自有的鴻蒙核心，也不再相容Android應用程式；由於整套系統完全閉源，代碼無法被外部審計是否存在監視後門，加上華為本身是一家和中共有極其密切關聯的企業，這類新款裝置上使用VPN的風險可以說是所有裝置中最高的。</p>
+<p>但要特別說明的是：<strong>並非只有搭載鴻蒙NEXT的新機才有風險。</strong>此前運行舊版HarmonyOS（帶有AOSP相容層）或EMUI的華為手機，以及其他中國品牌在中國大陸市場銷售的裝置（如小米、OPPO、vivo等品牌的「大陸版」機型），同樣預裝了大量廠商客製化服務與系統層級的監控/回傳機制，一樣存在資訊被上傳、行為被記錄的風險，只是新款鴻蒙裝置由於系統完全封閉、廠商與官方關聯更直接，風險相對更高。因此，凡是中國大陸市場銷售、預裝中國廠商客製系統的裝置，都建議謹慎評估後再決定是否在上面使用VPN。如果可以的話，建議將手機刷機到同款機型的國際版韌體，或直接購買國際版裝置（同樣不建議購買中國品牌手機的「國際版」，因為部分底層元件與雲端服務仍可能與中國大陸伺服器有所關聯）。</p>
 </div>
 
 <div class="section" id="trad-campus">
 <h2>三、不要在大學校園網(中國大陸)網路環境下使用VPN。</h2>
-<p>原因非常簡單：絕大部分的中國高校均在均在校園網路系統中，均安裝了特殊的網路流量檢查系統，其會重點識別出Vmess、Shadowsocks、ShadowsocksR等VPN協議常用的流量模式，並且校園網是與使用者的學生身分高度綁定的，目前根據網路上的一些內容，已有不少因在校園網使用VPN而導致收到學校提醒甚至被輔導員約談等的案例發生。</p>
+<p>原因非常簡單：絕大部分的中國高校校園網路系統中，都安裝了特殊的網路流量檢查系統，其會重點識別出Vmess、Shadowsocks、ShadowsocksR等VPN協議常用的流量模式，並且校園網是與使用者的學生身分高度綁定的，目前根據網路上的一些內容，已有不少因在校園網使用VPN而導致收到學校提醒甚至被輔導員約談等的案例發生。改用具備流量偽裝能力的協定（如Trojan、VLESS+TLS、Hysteria2等）雖然在一定程度上能降低被識別的機率，但無法保證絕對安全，校園網環境下仍然建議直接避免使用VPN，等回到宿舍以外、與學生身分無綁定的網路環境再使用會更為穩妥。</p>
 </div>
 
 <div class="section" id="trad-social">
 <h2>四、當無法保證自身隱密性時，永遠不要在公共社群媒體上發表過多內容。</h2>
-<p>我可以用一個非常言簡易骸來解釋為什麼：樹大招風。具體來說就是如果你的關注度越高，警方對你的關注度同樣越高，之後的事情就不需要我多說了。</p>
+<p>我可以用一句非常言簡意賅的話來解釋為什麼：樹大招風。具體來說就是如果你的關注度越高，警方對你的關注度同樣越高，之後的事情就不需要我多說了。</p>
 </div>
 
 <div class="section" id="trad-priority">
@@ -160,13 +166,25 @@ function switchLang(lang){
 </ol>
 </div>
 
+<div class="section" id="trad-china-tips">
+<h2>六、中國大陸環境下的其他補充提醒</h2>
+<ol>
+<li>翻牆後看到的境外新聞、敏感或政治性內容，不建議大量轉發到微信群、朋友圈等公開或半公開場域，也不建議在牆內的社群平台上大量、公開討論政治敏感話題——這與前面「樹大招風」的道理相同，看得到不代表能公開講。</li>
+<li>微信、支付寶等強實名制App與VPN同時安裝在同一部裝置上，如果帳號因故被列入重點關注名單，兩者的行為模式一旦被交叉分析，會提高被追蹤到的機率，建議自行評估是否需要在同一裝置上同時保留這些App與VPN。</li>
+<li>公司或學校配發的裝置（尤其是安裝了MDM行動裝置管理、預裝企業/機構憑證的裝置）不建議安裝或使用VPN，這類裝置的風險通常比個人自購裝置更高，管理單位也可能具備更完整的裝置監控能力。</li>
+<li>訂閱連結可以在信任的親友、小範圍熟人圈子內私下分享，但不建議發布到大型公開論壇、社群或人數眾多的聊天群組——訂閱連結一旦被大量使用，容易導致對應節點更快被偵測封鎖，也會提高被追蹤來源的風險。</li>
+<li>建議留意DNS查詢是否也走加密通道，只開啟代理軟體不代表DNS查詢不會以明文方式外洩，可透過代理軟體內建設定，或系統層級的加密DNS（如DoH/DoT）來一併保護，避免因DNS外洩而暴露瀏覽紀錄。</li>
+<li>建議養成定期清理瀏覽器紀錄、App使用紀錄的習慣，降低裝置上遺留的敏感痕跡，尤其是在裝置可能被他人（如單位、學校）檢查的情況下。</li>
+</ol>
+</div>
+
 <div class="section" id="trad-android">
 <h2>Android</h2>
 <p>此處以FlClash做演示。</p>
-  <div class="tutorial-box">
-    <h3>Android</h3>
-    <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Android.mkv" target="_blank">點我觀看</a></p>
-  </div>
+<div class="video-wrap"><video controls preload="none">
+<source src="https://bugjan.github.io/freevpn/files/Android.mkv" type="video/x-matroska">
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安裝FlClash（如何選擇安裝包的教程已附於最後處）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
@@ -180,10 +198,10 @@ function switchLang(lang){
 <div class="section" id="trad-windows">
 <h2>Windows</h2>
 <p>此處以FlClash做演示。</p>
-  <div class="tutorial-box">
-    <h3>Windows</h3>
-    <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Windows.mkv" target="_blank">點我觀看</a></p>
-  </div>
+<div class="video-wrap"><video controls preload="none">
+<source src="https://bugjan.github.io/freevpn/files/Windows.mkv" type="video/x-matroska">
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安裝FlClash。（如何選擇軟體包已經附於最後處。）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
@@ -194,17 +212,23 @@ function switchLang(lang){
 </ol>
 
 <h3>系統代理、虛擬網卡應該如何選擇？</h3>
-<p><strong>系統代理：</strong>將系統的Proxy設定伺服器更改爲127.0.0.1:7891，對系統相容性較好，但對一些遊戲下載的P2P協議等可能不理會系統代理設定的流量可能有bug，導致實際上並未走Clash出站。</p>
-<p><strong>虛擬網卡：</strong>再系統內創建一個虛擬的網卡，可以強制所有流量均必須通過Clash出站，但在部分系統上可能無法正常使用。</p>
+<table class="compare-table">
+<thead><tr><th>設定方式</th><th>優點</th><th>缺點</th><th>適合對象</th></tr></thead>
+<tbody>
+<tr><td>系統代理</td><td>設定簡單，一鍵開關；對系統效能幾乎沒有影響。</td><td>只有「有主動遵循系統代理設定」的軟體才會生效；部分遊戲、下載工具或P2P軟體可能不理會這項設定，導致該軟體的流量實際上並未經過VPN。</td><td>只是日常瀏覽網頁、看影片、使用瀏覽器等，不要求「每一個軟體」都要翻牆的使用者。</td></tr>
+<tr><td>虛擬網卡</td><td>強制電腦上「所有」對外流量都必須經過VPN，不用擔心漏掉哪個軟體沒翻牆。</td><td>部分系統或防毒軟體相容性較差，可能導致網路異常、掉線，設定與問題排查的難度也較高。</td><td>需要讓所有軟體（包含遊戲、下載工具、背景服務）都通過VPN的使用者，或不放心逐一確認每個軟體是否有吃到系統代理的人。</td></tr>
+</tbody>
+</table>
+<p class="table-note">新手若不確定該選哪個，建議先從「系統代理」開始用，等熟悉軟體操作後，如果發現有軟體流量繞過了VPN，再考慮切換或搭配使用「虛擬網卡」。</p>
 </div>
 
 <div class="section" id="trad-linux">
 <h2>Linux</h2>
 <p>此處以Ubuntu+FlClash做演示，其他發行版同樣類似，請根據自己的發行版下載對應的安裝包。</p>
-  <div class="tutorial-box">
-    <h3>Ubuntu</h3>
-    <p>影片教學觀看：<a href="https://bugjan.github.io/freevpn/files/Ubuntu.mkv" target="_blank">點我觀看</a></p>
-  </div>
+<div class="video-wrap"><video controls preload="none">
+<source src="https://bugjan.github.io/freevpn/files/Ubuntu.mkv" type="video/x-matroska">
+您的瀏覽器不支持影片播放。
+</video></div>
 <ol>
 <li>安裝FlClash。（如何選擇軟體包已經附於最後處。）</li>
 <li>打開FlClash，選擇下方欄內的「配置」，點擊右下角的「+」</li>
@@ -215,8 +239,14 @@ function switchLang(lang){
 </ol>
 
 <h3>系統代理、虛擬網卡應該如何選擇？</h3>
-<p><strong>系統代理：</strong>將系統的Proxy設定伺服器更改爲127.0.0.1:7891，對系統相容性較好，但對一些遊戲下載的P2P協議等可能不理會系統代理設定的流量可能有bug，導致實際上並未走Clash出站。</p>
-<p><strong>虛擬網卡：</strong>再系統內創建一個虛擬的網卡，可以強制所有流量均必須通過Clash出站，但在部分系統上可能無法正常使用。</p>
+<table class="compare-table">
+<thead><tr><th>設定方式</th><th>優點</th><th>缺點</th><th>適合對象</th></tr></thead>
+<tbody>
+<tr><td>系統代理</td><td>設定簡單，一鍵開關；對系統效能幾乎沒有影響。</td><td>只有「有主動遵循系統代理設定」的軟體才會生效；部分遊戲、下載工具或P2P軟體可能不理會這項設定，導致該軟體的流量實際上並未經過VPN。</td><td>只是日常瀏覽網頁、看影片、使用瀏覽器等，不要求「每一個軟體」都要翻牆的使用者。</td></tr>
+<tr><td>虛擬網卡</td><td>強制電腦上「所有」對外流量都必須經過VPN，不用擔心漏掉哪個軟體沒翻牆。</td><td>部分系統或防毒軟體相容性較差，可能導致網路異常、掉線，設定與問題排查的難度也較高。</td><td>需要讓所有軟體（包含遊戲、下載工具、背景服務）都通過VPN的使用者，或不放心逐一確認每個軟體是否有吃到系統代理的人。</td></tr>
+</tbody>
+</table>
+<p class="table-note">新手若不確定該選哪個，建議先從「系統代理」開始用，等熟悉軟體操作後，如果發現有軟體流量繞過了VPN，再考慮切換或搭配使用「虛擬網卡」。</p>
 </div>
 
 <div class="section" id="trad-ios">
@@ -224,7 +254,7 @@ function switchLang(lang){
 <p>由於本人沒有運行iOS的裝置，只能在此貼上GitHub bannedbook/fanqiang/ios/shadowrocket.md中適合本站的內容，並且針對本站特性稍作更改，在此鄭重感謝原作者的辛苦奉獻！</p>
 <h3>Shadowrocket小火箭配置使用教學課程</h3>
 <p><strong>應用概述</strong><br>Shadowrocket 是在 iOS 平台上的用戶端軟體，支援 Shadowsocks、ShadowsocksR 以及 VMess等協定。</p>
-<p>目前 Shadowrocket 已經被 Apple 根據政府要求從中國大陸區的 App Store 移除，先前在中國大陸商店購買此軟體的用戶將無法獲得更新或重新下載。 請確保從蘋果商店下載最新版小火箭，如果您不是最新版，請升級到最新版。</p>
+<p>Shadowrocket 已於2022年前後，因應中國監管部門要求被 Apple 從中國大陸區的 App Store 移除；在此之前於中國大陸商店購買過此軟體的用戶，理論上仍可保留並繼續使用已下載的舊版本，但將無法再透過中國大陸區帳號取得後續更新或重新下載。請確保從境外地區的蘋果商店帳號取得最新版小火箭，如果您手上不是最新版，請盡量升級到最新版。</p>
 <p><strong>如何獲取Shadowrocket？</strong><br>請造訪我們的公益VPN主站，那裏有具體的獲取說明。</p>
 <p>打開App Store，登入獲取到的分享賬號（如果在設定處登入且打開「尋找我的裝置」功能，可能導致裝置被此功能鎖定，請切記僅在App Store登入。），隨後搜尋「Shadowrocket」，點擊「安裝」按鈕。</p>
 <p><strong>配置 Shadowrocket</strong><br>打開Shadowrocket，在首頁處點擊右上角的加號，再次點擊第一行的「類型」，選擇 Subscribe。</p>
@@ -249,19 +279,22 @@ function switchLang(lang){
 
 <div class="section" id="trad-arch">
 <h2>各安裝包架構、適用指南</h2>
+<p>如果不確定自己的裝置是什麼架構，最簡單的做法是：<strong>優先找有沒有「Universal」（通用版）的安裝包，有的話直接下載即可，不需要糾結架構問題。</strong>如果沒有通用版，再參考下面的說明挑選。</p>
+
 <h3>Android：</h3>
+<p><strong>簡單結論：2018年之後買的手機，九成以上選 arm64 就對了。</strong>詳細說明如下：</p>
 <ul>
-<li>arm64（又稱armv8或aarch64）：目前最主流的Android手機處理器指令集之一，2016年以後的Android手機絕大部分都用此指令集。</li>
-<li>Aremabi-v7a：大多在較早的Android手機上使用。</li>
-<li>X86（x86_64）部分特殊裝置可用，如Android-x86等。</li>
-<li>Universal：通用安裝包，如果有的話可以直接無腦選。</li>
+<li><strong>arm64（又稱armv8、aarch64）</strong>：目前絕大多數Android手機使用的架構，2016年以後上市的機型幾乎都是這個，除非你的手機非常老舊，否則優先選這個。</li>
+<li><strong>armeabi-v7a</strong>：較舊世代（大約2016年之前）的手機架構，現在市面上已經很少見，只有在用老手機、或前面的arm64版本安裝失敗時才需要考慮。</li>
+<li><strong>x86 / x86_64</strong>：只有少數特殊裝置會用到，例如部分Android模擬器、Android-x86系統的電腦等，一般手機用戶幾乎不會用到。</li>
 </ul>
+
 <h3>Windows：</h3>
+<p><strong>簡單結論：一般家用電腦（包含筆電、桌機）選 x86_64 就對了。</strong>詳細說明如下：</p>
 <ul>
-<li>X86（IA-32）：最古早的也是最廣泛的PC指令集之一，如今新電腦基本只有裝錯系統才會用，並且Hiddify、FlClash，均沒有x86版本，如果需要x86/Windows7/8版本，請使用Clash Party。</li>
-<li>X86_64：目前最廣泛的指令集，如果是2010年後的新電腦，基本就可以選。</li>
-<li>IA-64：家用市場普及度過低，不做介紹。</li>
-<li>Arm64：大量用於輕量化的裝置，如搭載Windows RT/Windows on ARM的Surface、Windows平板電腦等。</li>
+<li><strong>x86_64（又稱x64、AMD64）</strong>：目前絕大多數Windows電腦使用的架構，只要是2010年後買的電腦，幾乎都是這個，優先選這個準沒錯。</li>
+<li><strong>arm64</strong>：只有少數搭載Qualcomm Snapdragon等ARM處理器的輕薄筆電或平板會用到，例如部分Surface系列、近幾年推出的「Copilot+ PC」等。如果不確定，可以在「設定 → 系統 → 關於」裡查看「系統類型」是否寫著「以ARM為基礎的處理器」。</li>
+<li><strong>x86（32位元、IA-32）</strong>：非常老舊的架構，現在的新電腦基本上不會用到，只有維護老舊系統時才需要考慮。Hiddify、FlClash等軟體大多沒有提供x86版本，如果真的需要在x86或Windows 7/8上使用，可以嘗試改用Clash Party。</li>
 </ul>
 </div>
 
@@ -287,6 +320,7 @@ function switchLang(lang){
 <li><a href="#simp-campus">三、大学校园网注意事项</a></li>
 <li><a href="#simp-social">四、公共社交媒体注意事项</a></li>
 <li><a href="#simp-priority">五、安全与隐私建议</a></li>
+<li><a href="#simp-china-tips">六、中国大陆环境补充提醒</a></li>
 <li><a href="#simp-android">Android 设置教程</a></li>
 <li><a href="#simp-windows">Windows 设置教程</a></li>
 <li><a href="#simp-linux">Linux 设置教程</a></li>
@@ -298,20 +332,21 @@ function switchLang(lang){
 </details>
 
 <div class="warning">
-<p>⚠️重要提示：根据网络上的一些资料说明，中共的“国家反诈中心”应用程序可能具有监测手机上的VPN并自动上报警方的功能。</p>
-<p>即使网络上的内容仅为传言，“国家反诈中心”也是一款由中共开发的应用程序(APP)，同时从其明面上的行为来看，其已经掌握过多的手机权限和收集过多的信息，并且几乎一定会将这些手机信息上传至中共的内部平台。</p>
-<p>同时，要求使中国民众的手机上安装“国家反诈中心”的要求也不再作为政治任务下发，并且在翻墙后常会出现的一些操作(如出现大量跨境流量、和境外的电话号码产生较多往来)时，可能导致其误报“正在遭受境外电诈风险”，但在实际防骗用途上，其效用反而往往不理想。</p>
+<p>⚠️重要提示：网络上流传着一种说法，认为中共的“国家反诈中心”应用程序具有监测手机上的VPN流量并自动上报警方的功能。<strong>需要说明的是，目前并没有公开的技术文件或官方说明能证实这个具体机制的存在，这部分属于未经证实的推测，请自行评估可信度，不要照单全收，也不要完全不当一回事。</strong></p>
+<p>撇开VPN侦测的传言不谈，“国家反诈中心”作为一款由中共开发的应用程序(APP)，其索取的权限与收集信息的行为则是有据可查的事实：包括通讯录、短信、位置、屏幕使用情况等大量敏感权限都在其索取范围内，并且几乎可以肯定会将这些信息上传至中共的内部平台。</p>
+<p>同时，虽然强制民众在手机上安装“国家反诈中心”已不再作为政治任务下发，但翻墙后常见的一些行为（如产生大量跨境流量、与境外电话号码有较多往来）仍可能触发其误报“正在遭受境外电诈风险”；而就实际的防诈用途而言，这款应用的效果反而往往不太理想。</p>
 <p>因此，我强烈建议不要在安装有“国家反诈中心”的装置上使用VPN，即使不使用VPN，也应卸载“国家反诈中心”。</p>
 </div>
 
 <div class="section" id="simp-huawei">
 <h2>二、不要在华为手机上使用VPN，尤其是在运行HarmonyOS的新款设备上。</h2>
-<p>HarmonyOS和Android相比，是一个闭源的系统(OpenHarmony实际上是与前者不同的系统)，这就意味着其代码无法被审计是否存在监视后门等，并且还有一个非常关键的因素：华为是一家和中共有极其密切关联的企业。因此，综上所述，在华为设备上使用VPN风险极高，其他的中国品牌中国版本(在中国大陆发售的机器)同样如此，只是华为的风险相对较高，如果可以的话，建议将手机刷机到同款手机的国际版固件或直接购买国际版的手机(也建议不要购买中国品牌手机的国际版本)。</p>
+<p>2024年后推出、搭载“HarmonyOS NEXT”（鸿蒙5/6）的新款华为设备，已经完全脱离Android开源项目(AOSP)与Linux内核，改用华为自有的鸿蒙内核，也不再兼容Android应用；由于整套系统完全闭源，代码无法被外部审计是否存在监视后门，加上华为本身是一家和中共有极其密切关联的企业，这类新款设备上使用VPN的风险可以说是所有设备中最高的。</p>
+<p>但要特别说明的是：<strong>并非只有搭载鸿蒙NEXT的新机才有风险。</strong>此前运行旧版HarmonyOS（带有AOSP兼容层）或EMUI的华为手机，以及其他中国品牌在中国大陆市场销售的设备（如小米、OPPO、vivo等品牌的“大陆版”机型），同样预装了大量厂商定制服务与系统层级的监控/回传机制，一样存在信息被上传、行为被记录的风险，只是新款鸿蒙设备由于系统完全封闭、厂商与官方关联更直接，风险相对更高。因此，凡是中国大陆市场销售、预装中国厂商定制系统的设备，都建议谨慎评估后再决定是否在上面使用VPN。如果可以的话，建议将手机刷机到同款机型的国际版固件，或直接购买国际版设备（同样不建议购买中国品牌手机的“国际版”，因为部分底层组件与云端服务仍可能与中国大陆服务器有所关联）。</p>
 </div>
 
 <div class="section" id="simp-campus">
 <h2>三、不要在大学校园网(中国大陆)网络环境下使用VPN。</h2>
-<p>原因非常简单：绝大部分的中国高校均在均在校园网络系统中，均安装了特殊的网络流量检查系统，其会重点识别出Vmess、Shadowsocks、ShadowsocksR等VPN协议常用的流量模式，并且校园网是与用户的学生身份高度绑定的，目前根据网络上的一些内容，已有不少因在校园网使用VPN而导致收到学校提醒甚至被辅导员约谈等的案例发生。</p>
+<p>原因非常简单：绝大部分的中国高校校园网络系统中，都安装了特殊的网络流量检查系统，其会重点识别出Vmess、Shadowsocks、ShadowsocksR等VPN协议常用的流量模式，并且校园网是与用户的学生身份高度绑定的，目前根据网络上的一些内容，已有不少因在校园网使用VPN而导致收到学校提醒甚至被辅导员约谈等的案例发生。改用具备流量伪装能力的协议（如Trojan、VLESS+TLS、Hysteria2等）虽然在一定程度上能降低被识别的概率，但无法保证绝对安全，校园网环境下仍然建议直接避免使用VPN，等回到宿舍以外、与学生身份无绑定的网络环境再使用会更为稳妥。</p>
 </div>
 
 <div class="section" id="simp-social">
@@ -326,6 +361,18 @@ function switchLang(lang){
 <li>不要使用中国大陆电话号码注册墙外服务(如Google、Telegram等)，可以持有一个非中国电话号码来解决注册墙外服务需要电话号码的问题。</li>
 <li>同样不要使用中国大陆厂商的电子邮件来注册墙外服务。如果需要注册GMail，你就需要一个电话号码或电子邮箱，如果一开始就没有境外号码，这就涉及到一个先有鸡还是先有蛋的问题，对此我推荐你使用Protonmail，它无须上面的一些关联，但其最近收紧了对非家用IP的限制，必须使用电邮或电话号码验证，你可以使用家宽IP来注册，这样就可以只需要CAPTCHA即可注册。</li>
 <li>付款尽量加密货币/匿名化。</li>
+</ol>
+</div>
+
+<div class="section" id="simp-china-tips">
+<h2>六、中国大陆环境下的其他补充提醒</h2>
+<ol>
+<li>翻墙后看到的境外新闻、敏感或政治性内容，不建议大量转发到微信群、朋友圈等公开或半公开场域，也不建议在墙内的社交平台上大量、公开讨论政治敏感话题——这与前面“树大招风”的道理相同，看得到不代表能公开讲。</li>
+<li>微信、支付宝等强实名制App与VPN同时安装在同一台设备上，如果账号因故被列入重点关注名单，两者的行为模式一旦被交叉分析，会提高被追踪到的概率，建议自行评估是否需要在同一设备上同时保留这些App与VPN。</li>
+<li>公司或学校配发的设备（尤其是安装了MDM移动设备管理、预装企业/机构证书的设备）不建议安装或使用VPN，这类设备的风险通常比个人自购设备更高，管理单位也可能具备更完整的设备监控能力。</li>
+<li>订阅链接可以在信任的亲友、小范围熟人圈子内私下分享，但不建议发布到大型公开论坛、社区或人数众多的聊天群组——订阅链接一旦被大量使用，容易导致对应节点更快被侦测封锁，也会提高被追踪来源的风险。</li>
+<li>建议留意DNS查询是否也走加密通道，只开启代理软件不代表DNS查询不会以明文方式外泄，可通过代理软件内置设置，或系统层级的加密DNS（如DoH/DoT）来一并保护，避免因DNS外泄而暴露浏览记录。</li>
+<li>建议养成定期清理浏览器记录、App使用记录的习惯，降低设备上遗留的敏感痕迹，尤其是在设备可能被他人（如单位、学校）检查的情况下。</li>
 </ol>
 </div>
 
@@ -363,8 +410,14 @@ function switchLang(lang){
 </ol>
 
 <h3>系统代理、虚拟网卡应该如何选择？</h3>
-<p><strong>系统代理：</strong>将系统的Proxy设置服务器更改为127.0.0.1:7891，对系统兼容性较好，但对一些游戏下载的P2P协议等可能不理会系统代理设置的流量可能有bug，导致实际上并未走Clash出站。</p>
-<p><strong>虚拟网卡：</strong>在系统内创建一个虚拟的网卡，可以强制所有流量均必须通过Clash出站，但在部分系统上可能无法正常使用。</p>
+<table class="compare-table">
+<thead><tr><th>设置方式</th><th>优点</th><th>缺点</th><th>适合对象</th></tr></thead>
+<tbody>
+<tr><td>系统代理</td><td>设置简单，一键开关；对系统性能几乎没有影响。</td><td>只有“有主动遵循系统代理设置”的软件才会生效；部分游戏、下载工具或P2P软件可能不理会这项设置，导致该软件的流量实际上并未经过VPN。</td><td>只是日常浏览网页、看视频、使用浏览器等，不要求“每一个软件”都要翻墙的用户。</td></tr>
+<tr><td>虚拟网卡</td><td>强制电脑上“所有”对外流量都必须经过VPN，不用担心漏掉哪个软件没翻墙。</td><td>部分系统或杀毒软件兼容性较差，可能导致网络异常、掉线，设置与问题排查的难度也较高。</td><td>需要让所有软件（包含游戏、下载工具、后台服务）都通过VPN的用户，或不放心逐一确认每个软件是否吃到系统代理的人。</td></tr>
+</tbody>
+</table>
+<p class="table-note">新手若不确定该选哪个，建议先从“系统代理”开始用，等熟悉软件操作后，如果发现有软件流量绕过了VPN，再考虑切换或搭配使用“虚拟网卡”。</p>
 </div>
 
 <div class="section" id="simp-linux">
@@ -384,8 +437,14 @@ function switchLang(lang){
 </ol>
 
 <h3>系统代理、虚拟网卡应该如何选择？</h3>
-<p><strong>系统代理：</strong>将系统的Proxy设置服务器更改为127.0.0.1:7891，对系统兼容性较好，但对一些游戏下载的P2P协议等可能不理会系统代理设置的流量可能有bug，导致实际上并未走Clash出站。</p>
-<p><strong>虚拟网卡：</strong>在系统内创建一个虚拟的网卡，可以强制所有流量均必须通过Clash出站，但在部分系统上可能无法正常使用。</p>
+<table class="compare-table">
+<thead><tr><th>设置方式</th><th>优点</th><th>缺点</th><th>适合对象</th></tr></thead>
+<tbody>
+<tr><td>系统代理</td><td>设置简单，一键开关；对系统性能几乎没有影响。</td><td>只有“有主动遵循系统代理设置”的软件才会生效；部分游戏、下载工具或P2P软件可能不理会这项设置，导致该软件的流量实际上并未经过VPN。</td><td>只是日常浏览网页、看视频、使用浏览器等，不要求“每一个软件”都要翻墙的用户。</td></tr>
+<tr><td>虚拟网卡</td><td>强制电脑上“所有”对外流量都必须经过VPN，不用担心漏掉哪个软件没翻墙。</td><td>部分系统或杀毒软件兼容性较差，可能导致网络异常、掉线，设置与问题排查的难度也较高。</td><td>需要让所有软件（包含游戏、下载工具、后台服务）都通过VPN的用户，或不放心逐一确认每个软件是否吃到系统代理的人。</td></tr>
+</tbody>
+</table>
+<p class="table-note">新手若不确定该选哪个，建议先从“系统代理”开始用，等熟悉软件操作后，如果发现有软件流量绕过了VPN，再考虑切换或搭配使用“虚拟网卡”。</p>
 </div>
 
 <div class="section" id="simp-ios">
@@ -393,7 +452,7 @@ function switchLang(lang){
 <p>由于本人没有运行iOS的装置，只能在此贴上GitHub bannedbook/fanqiang/ios/shadowrocket.md中适合本站的内容，并且针对本站特性稍作更改，在此郑重感谢原作者的辛苦奉献！</p>
 <h3>Shadowrocket小火箭配置使用教学课程</h3>
 <p><strong>应用概述</strong><br>Shadowrocket 是在 iOS 平台上的客户端软件，支持 Shadowsocks、ShadowsocksR 以及 VMess等协议。</p>
-<p>目前 Shadowrocket 已经被 Apple 根据政府要求从中国大陆区的 App Store 移除，先前在中国大陆商店购买此软件的用户将无法获得更新或重新下载。请确保从苹果商店下载最新版小火箭，如果您不是最新版，请升级到最新版。</p>
+<p>Shadowrocket 已于2022年前后，因应中国监管部门要求被 Apple 从中国大陆区的 App Store 移除；在此之前于中国大陆商店购买过此软件的用户，理论上仍可保留并继续使用已下载的旧版本，但将无法再通过中国大陆区账号获得后续更新或重新下载。请确保从境外地区的苹果商店账号获取最新版小火箭，如果您手上不是最新版，请尽量升级到最新版。</p>
 <p><strong>如何获取Shadowrocket？</strong><br>请造访我们的公益VPN主站，那里有具体的获取说明。</p>
 <p>打开App Store，登录获取到的分享账号（如果在设置处登录且打开“寻找我的设备”功能，可能导致设备被此功能锁定，请切记仅在App Store登录。），随后搜索“Shadowrocket”，点击“安装”按钮。</p>
 <p><strong>配置 Shadowrocket</strong><br>打开Shadowrocket，在首页处点击右上角的加号，再次点击第一行的“类型”，选择 Subscribe。</p>
@@ -418,19 +477,22 @@ function switchLang(lang){
 
 <div class="section" id="simp-arch">
 <h2>各安装包架构、适用指南</h2>
+<p>如果不确定自己的设备是什么架构，最简单的做法是：<strong>优先找有没有“Universal”（通用版）的安装包，有的话直接下载即可，不需要纠结架构问题。</strong>如果没有通用版，再参考下面的说明挑选。</p>
+
 <h3>Android：</h3>
+<p><strong>简单结论：2018年之后买的手机，九成以上选 arm64 就对了。</strong>详细说明如下：</p>
 <ul>
-<li>arm64（又称armv8或aarch64）：目前最主流的Android手机处理器指令集之一，2016年以后的Android手机绝大部分都用此指令集。</li>
-<li>Aremabi-v7a：大多在较早的Android手机上使用。</li>
-<li>X86（x86_64）部分特殊设备可用，如Android-x86等。</li>
-<li>Universal：通用安装包，如果有的话可以直接无脑选。</li>
+<li><strong>arm64（又称armv8、aarch64）</strong>：目前绝大多数Android手机使用的架构，2016年以后上市的机型几乎都是这个，除非你的手机非常老旧，否则优先选这个。</li>
+<li><strong>armeabi-v7a</strong>：较旧世代（大约2016年之前）的手机架构，现在市面上已经很少见，只有在用老手机、或前面的arm64版本安装失败时才需要考虑。</li>
+<li><strong>x86 / x86_64</strong>：只有少数特殊设备会用到，例如部分Android模拟器、Android-x86系统的电脑等，一般手机用户几乎不会用到。</li>
 </ul>
+
 <h3>Windows：</h3>
+<p><strong>简单结论：一般家用电脑（包含笔记本、台式机）选 x86_64 就对了。</strong>详细说明如下：</p>
 <ul>
-<li>X86（IA-32）：最古早的也是最广泛的PC指令集之一，如今新电脑基本只有装错系统才会用，并且Hiddify、FlClash，均没有x86版本，如果需要x86/Windows7/8版本，请使用Clash Party。</li>
-<li>X86_64：目前最广泛的指令集，如果是2010年后的新电脑，基本就可以选。</li>
-<li>IA-64：家用市场普及度过低，不做介绍。</li>
-<li>Arm64：大量用于轻量化的设备，如搭载Windows RT/Windows on ARM的Surface、Windows平板电脑等。</li>
+<li><strong>x86_64（又称x64、AMD64）</strong>：目前绝大多数Windows电脑使用的架构，只要是2010年后买的电脑，几乎都是这个，优先选这个准没错。</li>
+<li><strong>arm64</strong>：只有少数搭载Qualcomm Snapdragon等ARM处理器的轻薄笔记本或平板会用到，例如部分Surface系列、近几年推出的“Copilot+ PC”等。如果不确定，可以在“设置 → 系统 → 关于”里查看“系统类型”是否写着“基于ARM的处理器”。</li>
+<li><strong>x86（32位、IA-32）</strong>：非常老旧的架构，现在的新电脑基本上不会用到，只有维护老旧系统时才需要考虑。Hiddify、FlClash等软件大多没有提供x86版本，如果真的需要在x86或Windows 7/8上使用，可以尝试改用Clash Party。</li>
 </ul>
 </div>
 
@@ -443,6 +505,7 @@ function switchLang(lang){
 </ul>
 </div>
 
+</div>
 </div>
 
 </body>
