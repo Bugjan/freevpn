@@ -267,7 +267,11 @@
       })));
     return h('div', { class: 'card' }, head, body);
   }
-  var pageHead = function (t, sub) { return [h('h2', {}, t), h('p', { class: 'sub' }, sub)]; };
+var pageHead = function (t, sub) {
+  var f = document.createDocumentFragment();
+  f.append(h('h2', {}, t), h('p', { class: 'sub' }, sub));
+  return f;
+};
 
   /* ================= 各頁設定 ================= */
   var yesNo = function (v) { return badge(v ? '是' : '否', v ? 'b-ok' : ''); };
