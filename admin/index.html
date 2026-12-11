@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <!-- 嚴格 CSP：後台不使用任何內嵌腳本/樣式與外部 CDN。若 Worker 使用獨立網址（模式 B），
        請把 connect-src 改成 'self' https://你的worker網址（見 docs/DEPLOY.md） -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self' https://api.pykgpp.dpdns.org; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <title>管理後台</title>
   <link rel="stylesheet" href="admin.css">
 </head>
