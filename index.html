@@ -6,7 +6,10 @@
   <title>公益 VPN 公告站</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+  <script>document.documentElement.classList.add('cms-js');</script>
   <style>
+    /* CMS：載入期間先隱藏動態區塊避免閃爍；JS 未執行時 .cms-js 不存在，靜態備援內容照常顯示 */
+    .cms-js #modules-root[data-state="loading"] { visibility: hidden; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 8px; }
     .sub-row input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -22,12 +25,14 @@
   <!-- 頂部導覽（同頁錨點） -->
   <nav class="sticky top-0 z-20 backdrop-blur bg-white/80 border-b border-indigo-100 shadow-sm">
     <div class="max-w-5xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <span class="font-bold text-indigo-700 flex items-center gap-2" data-i18n>📢 公益 VPN 公告站</span>
+      <span id="navTitle" class="font-bold text-indigo-700 flex items-center gap-2" data-i18n>📢 公益 VPN 公告站</span>
       <div class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="#clients" class="px-3 py-1.5 rounded-lg text-indigo-700 hover:bg-indigo-50 transition" data-i18n>推薦客戶端</a>
-        <a href="#sub-v1" class="px-3 py-1.5 rounded-lg text-green-700 hover:bg-green-50 transition" data-i18n>節點線路 A</a>
-        <a href="#sub-v2" class="px-3 py-1.5 rounded-lg text-purple-700 hover:bg-purple-50 transition" data-i18n>節點線路 B</a>
-        <a href="guide.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm" data-i18n>使用教學</a>
+        <span id="navDynamic" class="contents">
+          <a href="#clients" class="px-3 py-1.5 rounded-lg text-indigo-700 hover:bg-indigo-50 transition" data-i18n>推薦客戶端</a>
+          <a href="#sub-v1" class="px-3 py-1.5 rounded-lg text-green-700 hover:bg-green-50 transition" data-i18n>節點線路 A</a>
+          <a href="#sub-v2" class="px-3 py-1.5 rounded-lg text-purple-700 hover:bg-purple-50 transition" data-i18n>節點線路 B</a>
+        </span>
+        <a id="navGuide" href="guide.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm" data-i18n>使用教學</a>
         <button id="langToggle" onclick="toggleLang()"
           class="px-3 py-1.5 rounded-lg border border-indigo-300 text-indigo-700 hover:bg-indigo-50 transition text-sm font-medium">
           切換：簡體
@@ -40,320 +45,239 @@
 
     <!-- 公告區 -->
     <header class="bg-white rounded-3xl shadow-xl p-8 sm:p-10 text-center space-y-5">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 tracking-tight">📢 公告訊息</h1>
-      <p class="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
+      <h1 id="heroTitle" class="text-3xl sm:text-4xl font-extrabold text-indigo-600 tracking-tight">📢 公告訊息</h1>
+      <p id="heroText" class="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
         我們致力於提供安全、穩定又免費的 VPN 服務，幫助需要的人突破限制，自由上網。
       </p>
-      <a href="guide.html"
+      <a id="heroGuide" href="guide.html"
          class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 active:scale-95 transition shadow-lg shadow-indigo-200">
         📖 VPN 使用教學（多系統 + 架構指南）
       </a>
     </header>
 
-    <!-- 推薦客戶端 -->
-    <section id="clients" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-indigo-100">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🚀</span>
-        <h2 class="text-2xl font-bold text-indigo-700">我們推薦的 VPN 客戶端</h2>
-      </div>
-      <p class="text-gray-700">以下是我們推薦使用的 VPN 應用程式，請根據裝置類型與架構選擇合適的版本：</p>
-      <p class="text-sm text-gray-500 bg-gray-50 border border-gray-200 rounded-xl p-3 leading-relaxed">
-        💡 由於 Github Releases 在中國大陸網路中下載速度有時候會極其慢，甚至完全無法訪問，因此此處準備了 Github 的加速下載站點，您可以考慮使用 Github 加速下載選項進行下載客戶端。
-      </p>
-
-      <div class="grid sm:grid-cols-2 gap-5">
-        <!-- 多平台客戶端 -->
-        <div class="bg-indigo-50/60 rounded-2xl p-5 space-y-3 border border-indigo-100">
-          <h3 class="font-semibold text-indigo-700 flex items-center gap-2">💻 Android / Windows / Linux / macOS</h3>
-          <ul class="space-y-3 text-gray-800 text-sm">
-            <li class="bg-white rounded-xl p-3 shadow-sm">
-              <div class="font-medium mb-1.5">Hiddify <span class="text-gray-500 font-normal">（支援多協議，介面簡單）</span></div>
-              <div class="flex flex-wrap gap-2">
-                <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub Releases</a>
-                <a href="https://Hiddify.pykgpp.dpdns.org/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub 加速下載</a>
-              </div>
-            </li>
-            <li class="bg-white rounded-xl p-3 shadow-sm">
-              <div class="font-medium mb-1.5">FlClash <span class="text-gray-500 font-normal">（Clash 前端，推薦進階用戶）</span></div>
-              <div class="flex flex-wrap gap-2">
-                <a href="https://github.com/chen08209/FlClash/releases/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub Releases</a>
-                <a href="https://flclash.pykgpp.dpdns.org/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub 加速下載</a>
-              </div>
-            </li>
-          </ul>
+    <!-- ===== CMS 模組區：由 data/modules.json 驅動 =====
+         以下為「靜態備援內容」（原始 HTML 快照）：CMS 資料載入成功時會被動態內容取代；
+         載入失敗時保留顯示。訂閱連結的正式來源是 data/nodes.json，請勿只改這裡。 -->
+    <div id="modules-root" data-state="loading" class="space-y-8">
+      <!-- 推薦客戶端 -->
+      <section id="clients" data-fallback-for="clients" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-indigo-100">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🚀</span>
+          <h2 class="text-2xl font-bold text-indigo-700">我們推薦的 VPN 客戶端</h2>
         </div>
+        <p class="text-gray-700">以下是我們推薦使用的 VPN 應用程式，請根據裝置類型與架構選擇合適的版本：</p>
+        <p class="text-sm text-gray-500 bg-gray-50 border border-gray-200 rounded-xl p-3 leading-relaxed">
+          💡 由於 Github Releases 在中國大陸網路中下載速度有時候會極其慢，甚至完全無法訪問，因此此處準備了 Github 的加速下載站點，您可以考慮使用 Github 加速下載選項進行下載客戶端。
+        </p>
 
-        <!-- Apple 客戶端 -->
-        <div class="bg-indigo-50/60 rounded-2xl p-5 space-y-3 border border-indigo-100">
-          <h3 class="font-semibold text-indigo-700 flex items-center gap-2"> Apple 裝置</h3>
-          <ul class="space-y-3 text-gray-800 text-sm">
-            <li class="bg-white rounded-xl p-3 shadow-sm">
-              <div class="font-medium mb-1.5">Shadowrocket</div>
-              <p class="text-gray-700 mb-2">付費軟體，需非中國區 Apple ID 購買。本站提供公益的
-                <a href="https://ccbaohe.com/appleID/" class="text-blue-600 hover:text-blue-800 underline underline-offset-2" target="_blank">Shadowrocket 賬號分享站</a>。
-              </p>
-              <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 leading-relaxed">
-                ⚠️ 該分享站非本站所有，請注意甄別內容。若直接在「設定」登入共享 Apple ID，可能導致手機被鎖定，請切記僅在 App Store 登入使用。
-              </p>
-            </li>
-            <li class="bg-white rounded-xl p-3 shadow-sm">
-              <div class="font-medium">Hiddify</div>
-              <p class="text-gray-700">可於非中國區 App Store 免費取得，上方也提供 ipa 安裝檔。</p>
-            </li>
-          </ul>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <!-- 多平台客戶端 -->
+          <div class="bg-indigo-50/60 rounded-2xl p-5 space-y-3 border border-indigo-100">
+            <h3 class="font-semibold text-indigo-700 flex items-center gap-2">💻 Android / Windows / Linux / macOS</h3>
+            <ul class="space-y-3 text-gray-800 text-sm">
+              <li class="bg-white rounded-xl p-3 shadow-sm">
+                <div class="font-medium mb-1.5">Hiddify <span class="text-gray-500 font-normal">（支援多協議，介面簡單）</span></div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://github.com/hiddify/hiddify-app/releases" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub Releases</a>
+                  <a href="https://Hiddify.pykgpp.dpdns.org/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub 加速下載</a>
+                </div>
+              </li>
+              <li class="bg-white rounded-xl p-3 shadow-sm">
+                <div class="font-medium mb-1.5">FlClash <span class="text-gray-500 font-normal">（Clash 前端，推薦進階用戶）</span></div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://github.com/chen08209/FlClash/releases/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub Releases</a>
+                  <a href="https://flclash.pykgpp.dpdns.org/" target="_blank" class="text-blue-600 hover:text-blue-800 underline underline-offset-2">GitHub 加速下載</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Apple 客戶端 -->
+          <div class="bg-indigo-50/60 rounded-2xl p-5 space-y-3 border border-indigo-100">
+            <h3 class="font-semibold text-indigo-700 flex items-center gap-2"> Apple 裝置</h3>
+            <ul class="space-y-3 text-gray-800 text-sm">
+              <li class="bg-white rounded-xl p-3 shadow-sm">
+                <div class="font-medium mb-1.5">Shadowrocket</div>
+                <p class="text-gray-700 mb-2">付費軟體，需非中國區 Apple ID 購買。本站提供公益的
+                  <a href="https://ccbaohe.com/appleID/" class="text-blue-600 hover:text-blue-800 underline underline-offset-2" target="_blank">Shadowrocket 賬號分享站</a>。
+                </p>
+                <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 leading-relaxed">
+                  ⚠️ 該分享站非本站所有，請注意甄別內容。若直接在「設定」登入共享 Apple ID，可能導致手機被鎖定，請切記僅在 App Store 登入使用。
+                </p>
+              </li>
+              <li class="bg-white rounded-xl p-3 shadow-sm">
+                <div class="font-medium">Hiddify</div>
+                <p class="text-gray-700">可於非中國區 App Store 免費取得，上方也提供 ipa 安裝檔。</p>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 建議收藏本站官方入口 -->
-    <section class="bg-yellow-50 border border-yellow-300 text-yellow-900 p-6 rounded-2xl space-y-2 leading-relaxed shadow-sm">
-      <p class="font-bold flex items-center gap-2 text-base">⚠️ 建議收藏本站官方入口</p>
-      <p>為避免因訂閱地址變更、節點調整、服務維護或其他不可預期情況導致無法使用，建議您將本站官方入口加入收藏：</p>
-      <p class="bg-white/70 border border-yellow-300 rounded-lg px-3 py-2 inline-block font-mono text-sm">freevpn.pykgpp.dpdns.org</p>
-      <p>本網站是我們長期維護的官方資訊入口。未來若發生以下情況，我們都會優先在本站發布最新資訊：</p>
-      <ul class="list-disc list-inside space-y-1 pl-1">
-        <li>VPN 訂閱地址需要更換</li>
-        <li>部分節點暫停服務</li>
-        <li>原有入口受到大量異常請求影響</li>
-        <li>服務架構進行調整</li>
-        <li>發布重要通知或更新說明</li>
-      </ul>
-      <p>請不要只保存單一訂閱鏈接，因為訂閱地址可能因技術原因發生變化；保存官方入口，才能在任何情況下找到最新可用資訊。</p>
-    </section>
+      <!-- 建議收藏本站官方入口 -->
+      <section data-fallback-for="bookmark" class="bg-yellow-50 border border-yellow-300 text-yellow-900 p-6 rounded-2xl space-y-2 leading-relaxed shadow-sm">
+        <p class="font-bold flex items-center gap-2 text-base">⚠️ 建議收藏本站官方入口</p>
+        <p>為避免因訂閱地址變更、節點調整、服務維護或其他不可預期情況導致無法使用，建議您將本站官方入口加入收藏：</p>
+        <p class="bg-white/70 border border-yellow-300 rounded-lg px-3 py-2 inline-block font-mono text-sm">freevpn.pykgpp.dpdns.org</p>
+        <p>本網站是我們長期維護的官方資訊入口。未來若發生以下情況，我們都會優先在本站發布最新資訊：</p>
+        <ul class="list-disc list-inside space-y-1 pl-1">
+          <li>VPN 訂閱地址需要更換</li>
+          <li>部分節點暫停服務</li>
+          <li>原有入口受到大量異常請求影響</li>
+          <li>服務架構進行調整</li>
+          <li>發布重要通知或更新說明</li>
+        </ul>
+        <p>請不要只保存單一訂閱鏈接，因為訂閱地址可能因技術原因發生變化；保存官方入口，才能在任何情況下找到最新可用資訊。</p>
+      </section>
 
-    <!-- 公益 VPN 訂閱列表區塊 -->
-    <section id="sub-v1" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-green-100">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🧩</span>
-        <h2 class="text-2xl font-bold text-green-700">公益 VPN 訂閱列表 · 線路 A</h2>
-        <!-- VLESS 線路維護通知 -->
-<div class="bg-yellow-50 border border-yellow-300 text-yellow-800 p-4 rounded-xl text-sm leading-relaxed space-y-2">
-  <div class="font-bold">⚠️ 提示：線路 A VLESS 節點服務中斷通知</div>
-  <p>
-    線路 A 的 VLESS 節點於 2026 年 12 月 4 日 04:33（UTC+8）起因不明原因而遭到服務中斷，現已恢復正常，中斷原因目前正在調查中。
-  </p>
-  <p>
-    但訂閱連結形式有所變動，請使用上述訂閱連結的使用者重新導入訂閱連結並拉取訂閱。
-  </p>
-  <p>
-    其他訂閱連結及線路 B 使用者截至 2026 年 12 月 6 日均未受影響，請安心使用。
-  </p>
-</div>
-      <p class="text-gray-700">請依據客戶端類型選擇適用版本：</p>
-      <p class="text-sm text-gray-500 bg-gray-50 border border-gray-200 rounded-xl p-3 leading-relaxed">
-        💡 本站提供 A、B 兩套節點線路作為互相備援，若其中一套速度不穩或無法連線，可直接切換使用另一套，內容與用法完全相同。
-      </p>
+      <!-- 公益 VPN 訂閱列表區塊 -->
+      <section id="sub-v1" data-fallback-for="mod-line-a" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-green-100">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🧩</span>
+          <h2 class="text-2xl font-bold text-green-700">公益 VPN 訂閱列表 · 線路 A</h2>
+        </div>
+        <p class="text-gray-700">請依據客戶端類型選擇適用版本：</p>
+        <p class="text-sm text-gray-500 bg-gray-50 border border-gray-200 rounded-xl p-3 leading-relaxed">
+          💡 本站提供 A、B 兩套節點線路作為互相備援，若其中一套速度不穩或無法連線，可直接切換使用另一套，內容與用法完全相同。
+        </p>
 
-      <div class="space-y-4">
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Normal 訂閱（v2rayNG / MahsaNG / v2rayN / v2rayN-PRO / Shadowrocket / Streisand / Hiddify）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-normal" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b#BPBNormal">
-            <button onclick="copyText('bpb-normal')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+        <div class="space-y-4">
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Normal 訂閱（v2rayNG / MahsaNG / v2rayN / v2rayN-PRO / Shadowrocket / Streisand / Hiddify）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-normal" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b#BPBNormal">
+              <button onclick="copyText('bpb-normal')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Normal 訂閱（husi / Nekobox / Nekoray / Karing）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-normal-singbox" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=singbox#BPBNormal">
+              <button onclick="copyText('bpb-normal-singbox')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Full Normal 訂閱（Clash Meta / Clash Verge / FlClash / Stash / v2rayN(mihomo)）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-full-normal" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=clash#BPBFullNormal">
+              <button onclick="copyText('bpb-full-normal')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Full Normal 訂閱（適用 sing-box、V2RayN(sing-box)）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-full-normal-sfa" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal">
+              <button onclick="copyText('bpb-full-normal-sfa')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 VLESS 節點訂閱</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="vless2" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://vless.pykgpp.dpdns.org/48869bb7-60ba-46a6-b0ab-60474ed6e6e5?sub">
+              <button onclick="copyText('vless2')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
+            <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Trojan 節點訂閱</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="trojan" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://trojan.pykgpp.dpdns.org/trojan">
+              <button onclick="copyText('trojan')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
           </div>
         </div>
 
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Normal 訂閱（husi / Nekobox / Nekoray / Karing）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-normal-singbox" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=singbox#BPBNormal">
-            <button onclick="copyText('bpb-normal-singbox')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+        <div class="bg-yellow-50 border border-yellow-300 text-yellow-800 p-3 rounded-xl text-sm leading-relaxed">
+          ⚠️ 本站僅提供節點公益分享，不保證連線穩定性、速度或串流平台解鎖能力，請理性使用。
+        </div>
+      </section>
+
+      <!-- 節點線路 B（備援） -->
+      <section id="sub-v2" data-fallback-for="mod-line-b" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-purple-100">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🧩</span>
+          <h2 class="text-2xl font-bold text-purple-700">公益 VPN 訂閱列表 · 線路 B</h2>
+        </div>
+        <p class="text-gray-700">與線路 A 為互相備援關係，用法相同，若線路 A 無法使用可改用以下連結：</p>
+
+        <div class="space-y-4">
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 VLESS 節點訂閱</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="vless-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://vless.kann.dpdns.org/a6f6d53a-5fd3-4cf7-9930-a0e5184dc296?sub">
+              <button onclick="copyText('vless-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Trojan 節點訂閱</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="trojan-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://trojan.kann.dpdns.org/3ed3a8f4-f88e-46ba-b893-dda7435e130b?sub">
+              <button onclick="copyText('trojan-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Normal 訂閱（v2rayNG / MahsaNG / v2rayN / Shadowrocket / Hiddify）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-normal-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2#BPBNormal">
+              <button onclick="copyText('bpb-normal-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Normal 訂閱（適用 husi、Nekobox、Nekoray、Karing）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-normal-singbox-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=singbox#%F0%9F%92%A6%20BPB%20Normal">
+              <button onclick="copyText('bpb-normal-singbox-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Full Normal 訂閱（Clash Meta / FlClash / Stash / v2rayN(mihomo)）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-full-normal-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=clash#BPBFullNormal">
+              <button onclick="copyText('bpb-full-normal-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
+          </div>
+
+          <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
+            <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Full Normal 訂閱（適用 sing-box、V2RayN(sing-box)）</label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" id="bpb-full-normal-kann-sfa" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal">
+              <button onclick="copyText('bpb-full-normal-kann-sfa')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
+            </div>
           </div>
         </div>
-
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Full Normal 訂閱（Clash Meta / Clash Verge / FlClash / Stash / v2rayN(mihomo)）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-full-normal" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=clash#BPBFullNormal">
-            <button onclick="copyText('bpb-full-normal')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Full Normal 訂閱（適用 sing-box、V2RayN(sing-box)）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-full-normal-sfa" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal">
-            <button onclick="copyText('bpb-full-normal-sfa')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 VLESS 節點訂閱</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="vless2" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://vless.pykgpp.dpdns.org/sub?token=3c901d053c307a802e7af1f56f4157d8">
-            <button onclick="copyText('vless2')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-green-50/60 border border-green-100 rounded-xl p-4">
-          <label class="font-semibold text-green-700 text-sm block mb-2">🚀 Trojan 節點訂閱</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="trojan" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://trojan.pykgpp.dpdns.org/trojan">
-            <button onclick="copyText('trojan')" class="copy-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-yellow-50 border border-yellow-300 text-yellow-800 p-3 rounded-xl text-sm leading-relaxed">
-        ⚠️ 本站僅提供節點公益分享，不保證連線穩定性、速度或串流平台解鎖能力，請理性使用。
-      </div>
-    </section>
-
-    <!-- 節點線路 B（備援） -->
-    <section id="sub-v2" class="anchor-target card-section bg-white rounded-3xl shadow-lg p-6 sm:p-8 space-y-6 border border-purple-100">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🧩</span>
-        <h2 class="text-2xl font-bold text-purple-700">公益 VPN 訂閱列表 · 線路 B</h2>
-      </div>
-      <p class="text-gray-700">與線路 A 為互相備援關係，用法相同，若線路 A 無法使用可改用以下連結：</p>
-
-      <div class="space-y-4">
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 VLESS 節點訂閱</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="vless-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://vless.kann.dpdns.org/a6f6d53a-5fd3-4cf7-9930-a0e5184dc296?sub">
-            <button onclick="copyText('vless-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Trojan 節點訂閱</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="trojan-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://trojan.kann.dpdns.org/3ed3a8f4-f88e-46ba-b893-dda7435e130b?sub">
-            <button onclick="copyText('trojan-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Normal 訂閱（v2rayNG / MahsaNG / v2rayN / Shadowrocket / Hiddify）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-normal-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2#BPBNormal">
-            <button onclick="copyText('bpb-normal-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Normal 訂閱（適用 husi、Nekobox、Nekoray、Karing）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-normal-singbox-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=singbox#%F0%9F%92%A6%20BPB%20Normal">
-            <button onclick="copyText('bpb-normal-singbox-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Full Normal 訂閱（Clash Meta / FlClash / Stash / v2rayN(mihomo)）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-full-normal-kann" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=clash#BPBFullNormal">
-            <button onclick="copyText('bpb-full-normal-kann')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-
-        <div class="sub-row bg-purple-50/60 border border-purple-100 rounded-xl p-4">
-          <label class="font-semibold text-purple-700 text-sm block mb-2">🚀 Full Normal 訂閱（適用 sing-box、V2RayN(sing-box)）</label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="bpb-full-normal-kann-sfa" class="flex-1 border rounded-lg px-3 py-2 text-gray-800 text-sm bg-white" readonly value="https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal">
-            <button onclick="copyText('bpb-full-normal-kann-sfa')" class="copy-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm shadow">複製</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
+    <p id="cms-status" hidden class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 text-center"></p>
 
     <!-- Footer -->
     <footer class="text-sm text-gray-500 text-center space-y-1 pb-8">
-      <p>若有問題請聯絡：<a href="mailto:bugjang3@gmail.com" class="underline text-indigo-700 hover:text-indigo-900">bugjang3@gmail.com</a></p>
-      <p>&copy; 2025 公益 VPN 分享站</p>
+      <p id="footerContact">若有問題請聯絡：<a id="footerMail" href="mailto:bugjang3@gmail.com" class="underline text-indigo-700 hover:text-indigo-900">bugjang3@gmail.com</a></p>
+      <p id="footerText">&copy; 2025 公益 VPN 分享站</p>
     </footer>
   </main>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 bg-black text-white text-sm px-4 py-2 rounded-lg opacity-0 transition-opacity shadow-lg"></div>
 
+  <!-- Tailwind Play CDN 安全網：列出由 JS 動態產生的 class（含各配色），讓 CDN 在載入時就產生樣式。
+       勿刪；新增全新配色/樣式時請一併補在這裡。 -->
+  <div hidden style="display:none" aria-hidden="true" id="tw-safelist" class="[data-fallback-for] align-text-bottom anchor-target bg-amber-50 bg-amber-50/60 bg-amber-500 bg-blue-100 bg-blue-200 bg-blue-50 bg-blue-50/60 bg-blue-500 bg-gray-100 bg-gray-200 bg-gray-50 bg-green-100 bg-green-50 bg-green-50/60 bg-green-500 bg-indigo-50 bg-indigo-50/60 bg-indigo-500 bg-purple-50 bg-purple-50/60 bg-purple-500 bg-red-100 bg-red-50 bg-red-600 bg-rose-50 bg-rose-50/60 bg-rose-500 bg-slate-50 bg-slate-50/60 bg-slate-500 bg-teal-50 bg-teal-50/60 bg-teal-500 bg-white bg-white/70 bg-yellow-100 bg-yellow-200 bg-yellow-50 border-amber-100 border-amber-200 border-blue-100 border-blue-200 border-gray-200 border-green-100 border-green-200 border-indigo-100 border-l-2 border-purple-100 border-red-300 border-red-400 border-rose-100 border-slate-100 border-teal-100 border-yellow-300 card-section copy-btn cursor-pointer flex-1 flex-col flex-wrap font-bold font-medium font-mono font-normal font-semibold gap-1.5 gap-2 gap-3 gap-5 h-5 hover:bg-amber-50 hover:bg-amber-600 hover:bg-blue-50 hover:bg-blue-600 hover:bg-green-50 hover:bg-green-600 hover:bg-indigo-50 hover:bg-indigo-600 hover:bg-purple-50 hover:bg-purple-600 hover:bg-rose-50 hover:bg-rose-600 hover:bg-slate-50 hover:bg-slate-600 hover:bg-teal-50 hover:bg-teal-600 hover:text-blue-800 inline-block items-center items-stretch leading-relaxed list-decimal list-disc list-inside mb-1.5 mb-2 ml-auto mr-1.5 mt-1 mt-2 opacity-60 opacity-70 p-2 p-3 p-4 p-5 p-6 pl-1 pl-4 px-1 px-2 px-2.5 px-3 px-4 py-0.5 py-1 py-1.5 py-2 ring-1 ring-red-300 rounded-2xl rounded-3xl rounded-full rounded-lg rounded-xl shadow-lg shadow-sm sm:flex-row sm:grid-cols-2 sm:items-center sm:p-8 space-y-1 space-y-1.5 space-y-2 space-y-3 space-y-4 space-y-6 sub-row text-2xl text-3xl text-amber-700 text-base text-blue-600 text-blue-700 text-blue-800 text-blue-900 text-gray-500 text-gray-600 text-gray-700 text-gray-800 text-green-700 text-green-800 text-indigo-700 text-purple-700 text-red-800 text-red-900 text-rose-700 text-slate-700 text-sm text-teal-700 text-white text-xs text-yellow-800 text-yellow-900 underline-offset-2 w-5"></div>
   <script>
-    // ===== 正體 / 簡體 切換 =====
-    let currentLang = 'hant'; // hant = 正體(原文), hans = 簡體
-    let converterT2S = null;
-    let converterS2T = null;
-    const originalTextMap = new WeakMap();
-
-    function initConverters(){
-      if (window.OpenCC && !converterT2S) {
-        converterT2S = OpenCC.Converter({ from: 'tw', to: 'cn' });
-        converterS2T = OpenCC.Converter({ from: 'cn', to: 'tw' });
-      }
-    }
-
-    function getTextNodes(root){
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode(node){
-          const parentTag = node.parentElement ? node.parentElement.tagName : '';
-          if (parentTag === 'SCRIPT' || parentTag === 'STYLE') return NodeFilter.FILTER_REJECT;
-          if (!node.textContent || !node.textContent.trim()) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
-        }
-      });
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) nodes.push(n);
-      return nodes;
-    }
-
-    function toggleLang(){
-      initConverters();
-      if (!converterT2S) {
-        showToast('⏳ 語言轉換模組載入中，請稍候再試');
-        return;
-      }
-      const root = document.querySelector('main') || document.body;
-      const navLabels = document.querySelectorAll('nav [data-i18n]');
-      const textNodes = getTextNodes(root);
-      const btn = document.getElementById('langToggle');
-
-      if (currentLang === 'hant') {
-        // 轉為簡體
-        textNodes.forEach(node => {
-          if (!originalTextMap.has(node)) originalTextMap.set(node, node.textContent);
-          node.textContent = converterT2S(originalTextMap.get(node));
-        });
-        navLabels.forEach(el => {
-          if (!originalTextMap.has(el)) originalTextMap.set(el, el.textContent);
-          el.textContent = converterT2S(originalTextMap.get(el));
-        });
-        btn.textContent = '切换：繁体';
-        currentLang = 'hans';
-        showToast('已切換為簡體中文');
-      } else {
-        // 轉回正體（還原原文，避免二次轉換失真）
-        textNodes.forEach(node => {
-          if (originalTextMap.has(node)) node.textContent = originalTextMap.get(node);
-        });
-        navLabels.forEach(el => {
-          if (originalTextMap.has(el)) el.textContent = originalTextMap.get(el);
-        });
-        btn.textContent = '切換：簡體';
-        currentLang = 'hant';
-        showToast('✅ 已切換為正體中文');
-      }
-    }
-
-    function copyText(id){
-      const input = document.getElementById(id);
-      input.select();
-      input.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(input.value).then(() => {
-        showToast('✅ 已複製到剪貼簿');
-      });
-    }
-
-    function showToast(msg){
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2000);
-    }
+    // 看門狗：若 CMS 腳本 5 秒內沒有完成（被擋、網路異常），直接顯示靜態備援內容
+    setTimeout(function(){ var r=document.getElementById('modules-root'); if(r && r.getAttribute('data-state')==='loading') r.setAttribute('data-state','fallback'); }, 5000);
   </script>
+  <script src="assets/js/language.js"></script>
+  <script src="assets/js/safe-markdown.js"></script>
+  <script src="assets/js/module-renderer.js"></script>
+  <script src="assets/js/content-loader.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
