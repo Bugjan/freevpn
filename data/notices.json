@@ -1,5 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T00:00:00.000Z",
-  "notices": []
+  "updatedAt": "2026-12-11T19:11:38.105Z",
+  "notices": [
+    {
+      "id": "n-091lj3",
+      "title": "測試公告",
+      "content": "測試公告",
+      "type": "info",
+      "status": "published",
+      "pinned": true,
+      "createdAt": "2026-12-11T19:11:38.105Z",
+      "updatedAt": "2026-12-11T19:11:38.105Z",
+      "publishedAt": "2026-12-11T19:11:38.105Z",
+      "displayFrom": "2026-12-11T18:55:00.000Z",
+      "displayUntil": null
+    }
+  ]
 }
