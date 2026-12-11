@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "groups": [
+    {
+      "id": "line-a",
+      "name": "公益 VPN 訂閱列表 · 線路 A",
+      "navLabel": "節點線路 A",
+      "anchor": "sub-v1",
+      "theme": "green",
+      "icon": "🧩",
+      "linkIcon": "🚀",
+      "description": "請依據客戶端類型選擇適用版本：",
+      "tip": "💡 本站提供 A、B 兩套節點線路作為互相備援，若其中一套速度不穩或無法連線，可直接切換使用另一套，內容與用法完全相同。",
+      "warning": "⚠️ 本站僅提供節點公益分享，不保證連線穩定性、速度或串流平台解鎖能力，請理性使用。",
+      "status": "unknown",
+      "statusNote": "",
+      "statusUpdatedAt": null,
+      "createdAt": "2026-12-06T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "enabled": true,
+      "visible": true,
+      "order": 10,
+      "links": [
+        {
+          "id": "bpb-normal",
+          "name": "Normal 訂閱",
+          "clients": "v2rayNG / MahsaNG / v2rayN / v2rayN-PRO / Shadowrocket / Streisand / Hiddify",
+          "url": "https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b#BPBNormal",
+          "enabled": true,
+          "order": 10
+        },
+        {
+          "id": "bpb-normal-singbox",
+          "name": "Normal 訂閱",
+          "clients": "husi / Nekobox / Nekoray / Karing",
+          "url": "https://bpb.pykgpp.dpdns.org/sub/normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=singbox#BPBNormal",
+          "enabled": true,
+          "order": 20
+        },
+        {
+          "id": "bpb-full-normal",
+          "name": "Full Normal 訂閱",
+          "clients": "Clash Meta / Clash Verge / FlClash / Stash / v2rayN(mihomo)",
+          "url": "https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=clash#BPBFullNormal",
+          "enabled": true,
+          "order": 30
+        },
+        {
+          "id": "bpb-full-normal-sfa",
+          "name": "Full Normal 訂閱",
+          "clients": "適用 sing-box、V2RayN(sing-box)",
+          "url": "https://bpb.pykgpp.dpdns.org/sub/full-normal/31a85bd2-1df4-46ae-acf1-6ca88fc62f9b?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal",
+          "enabled": true,
+          "order": 40
+        },
+        {
+          "id": "vless2",
+          "name": "VLESS 節點訂閱",
+          "clients": "",
+          "url": "https://vless.pykgpp.dpdns.org/48869bb7-60ba-46a6-b0ab-60474ed6e6e5?sub",
+          "enabled": true,
+          "order": 50
+        },
+        {
+          "id": "trojan",
+          "name": "Trojan 節點訂閱",
+          "clients": "",
+          "url": "https://trojan.pykgpp.dpdns.org/trojan",
+          "enabled": true,
+          "order": 60
+        }
+      ]
+    },
+    {
+      "id": "line-b",
+      "name": "公益 VPN 訂閱列表 · 線路 B",
+      "navLabel": "節點線路 B",
+      "anchor": "sub-v2",
+      "theme": "purple",
+      "icon": "🧩",
+      "linkIcon": "🚀",
+      "description": "與線路 A 為互相備援關係，用法相同，若線路 A 無法使用可改用以下連結：",
+      "tip": "",
+      "warning": "",
+      "status": "unknown",
+      "statusNote": "",
+      "statusUpdatedAt": null,
+      "createdAt": "2026-12-06T00:00:00.000Z",
+      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "enabled": true,
+      "visible": true,
+      "order": 20,
+      "links": [
+        {
+          "id": "vless-kann",
+          "name": "VLESS 節點訂閱",
+          "clients": "",
+          "url": "https://vless.kann.dpdns.org/a6f6d53a-5fd3-4cf7-9930-a0e5184dc296?sub",
+          "enabled": true,
+          "order": 10
+        },
+        {
+          "id": "trojan-kann",
+          "name": "Trojan 節點訂閱",
+          "clients": "",
+          "url": "https://trojan.kann.dpdns.org/3ed3a8f4-f88e-46ba-b893-dda7435e130b?sub",
+          "enabled": true,
+          "order": 20
+        },
+        {
+          "id": "bpb-normal-kann",
+          "name": "Normal 訂閱",
+          "clients": "v2rayNG / MahsaNG / v2rayN / Shadowrocket / Hiddify",
+          "url": "https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2#BPBNormal",
+          "enabled": true,
+          "order": 30
+        },
+        {
+          "id": "bpb-normal-singbox-kann",
+          "name": "Normal 訂閱",
+          "clients": "適用 husi、Nekobox、Nekoray、Karing",
+          "url": "https://bpb.kann.dpdns.org/sub/normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=singbox#%F0%9F%92%A6%20BPB%20Normal",
+          "enabled": true,
+          "order": 40
+        },
+        {
+          "id": "bpb-full-normal-kann",
+          "name": "Full Normal 訂閱",
+          "clients": "Clash Meta / FlClash / Stash / v2rayN(mihomo)",
+          "url": "https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=clash#BPBFullNormal",
+          "enabled": true,
+          "order": 50
+        },
+        {
+          "id": "bpb-full-normal-kann-sfa",
+          "name": "Full Normal 訂閱",
+          "clients": "適用 sing-box、V2RayN(sing-box)",
+          "url": "https://bpb.kann.dpdns.org/sub/full-normal/d1f6a1db-1dab-4b5c-bd59-40f60f1947c2?app=sfa#%F0%9F%92%A6%20BPB%20Full%20Normal",
+          "enabled": true,
+          "order": 60
+        }
+      ]
+    }
+  ]
+}

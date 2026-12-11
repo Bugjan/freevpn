@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "groups": [
+    {
+      "id": "multi",
+      "title": "💻 Android / Windows / Linux / macOS",
+      "enabled": true,
+      "order": 10
+    },
+    {
+      "id": "apple",
+      "title": "Apple 裝置",
+      "enabled": true,
+      "order": 20
+    }
+  ],
+  "clients": [
+    {
+      "id": "hiddify",
+      "name": "Hiddify",
+      "description": "支援多協議，介面簡單",
+      "groupId": "multi",
+      "platforms": [],
+      "downloads": [
+        {
+          "label": "GitHub Releases",
+          "url": "https://github.com/hiddify/hiddify-app/releases"
+        },
+        {
+          "label": "GitHub 加速下載",
+          "url": "https://Hiddify.pykgpp.dpdns.org/"
+        }
+      ],
+      "body": "",
+      "notice": "",
+      "icon": "",
+      "image": "",
+      "enabled": true,
+      "order": 10
+    },
+    {
+      "id": "flclash",
+      "name": "FlClash",
+      "description": "Clash 前端，推薦進階用戶",
+      "groupId": "multi",
+      "platforms": [],
+      "downloads": [
+        {
+          "label": "GitHub Releases",
+          "url": "https://github.com/chen08209/FlClash/releases/"
+        },
+        {
+          "label": "GitHub 加速下載",
+          "url": "https://flclash.pykgpp.dpdns.org/"
+        }
+      ],
+      "body": "",
+      "notice": "",
+      "icon": "",
+      "image": "",
+      "enabled": true,
+      "order": 20
+    },
+    {
+      "id": "shadowrocket",
+      "name": "Shadowrocket",
+      "description": "",
+      "groupId": "apple",
+      "platforms": [],
+      "downloads": [],
+      "body": "付費軟體，需非中國區 Apple ID 購買。本站提供公益的 [Shadowrocket 賬號分享站](https://ccbaohe.com/appleID/)。",
+      "notice": "⚠️ 該分享站非本站所有，請注意甄別內容。若直接在「設定」登入共享 Apple ID，可能導致手機被鎖定，請切記僅在 App Store 登入使用。",
+      "icon": "",
+      "image": "",
+      "enabled": true,
+      "order": 10
+    },
+    {
+      "id": "hiddify-ios",
+      "name": "Hiddify",
+      "description": "",
+      "groupId": "apple",
+      "platforms": [],
+      "downloads": [],
+      "body": "可於非中國區 App Store 免費取得，上方也提供 ipa 安裝檔。",
+      "notice": "",
+      "icon": "",
+      "image": "",
+      "enabled": true,
+      "order": 20
+    }
+  ]
+}

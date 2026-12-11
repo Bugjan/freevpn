@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "modules": [
+    {
+      "id": "notices",
+      "type": "notice-list",
+      "title": "最新公告",
+      "enabled": true,
+      "position": 5,
+      "anchor": "notices",
+      "navLabel": "",
+      "theme": "indigo",
+      "icon": "📌",
+      "config": {
+        "max": 5,
+        "hideWhenEmpty": true
+      }
+    },
+    {
+      "id": "clients",
+      "type": "client-list",
+      "title": "我們推薦的 VPN 客戶端",
+      "enabled": true,
+      "position": 10,
+      "anchor": "clients",
+      "navLabel": "推薦客戶端",
+      "theme": "indigo",
+      "icon": "🚀",
+      "config": {
+        "description": "以下是我們推薦使用的 VPN 應用程式，請根據裝置類型與架構選擇合適的版本：",
+        "tip": "💡 由於 Github Releases 在中國大陸網路中下載速度有時候會極其慢，甚至完全無法訪問，因此此處準備了 Github 的加速下載站點，您可以考慮使用 Github 加速下載選項進行下載客戶端。"
+      }
+    },
+    {
+      "id": "bookmark",
+      "type": "custom-text",
+      "title": "⚠️ 建議收藏本站官方入口",
+      "enabled": true,
+      "position": 20,
+      "anchor": "",
+      "navLabel": "",
+      "theme": "indigo",
+      "icon": "",
+      "config": {
+        "style": "warning",
+        "markdown": "為避免因訂閱地址變更、節點調整、服務維護或其他不可預期情況導致無法使用，建議您將本站官方入口加入收藏：\n\n`freevpn.pykgpp.dpdns.org`\n\n本網站是我們長期維護的官方資訊入口。未來若發生以下情況，我們都會優先在本站發布最新資訊：\n\n- VPN 訂閱地址需要更換\n- 部分節點暫停服務\n- 原有入口受到大量異常請求影響\n- 服務架構進行調整\n- 發布重要通知或更新說明\n\n請不要只保存單一訂閱鏈接，因為訂閱地址可能因技術原因發生變化；保存官方入口，才能在任何情況下找到最新可用資訊。"
+      }
+    },
+    {
+      "id": "mod-line-a",
+      "type": "node-group",
+      "title": "公益 VPN 訂閱列表 · 線路 A",
+      "enabled": true,
+      "position": 30,
+      "anchor": "",
+      "navLabel": "",
+      "theme": "green",
+      "icon": "",
+      "config": {
+        "groupId": "line-a"
+      }
+    },
+    {
+      "id": "mod-line-b",
+      "type": "node-group",
+      "title": "公益 VPN 訂閱列表 · 線路 B",
+      "enabled": true,
+      "position": 40,
+      "anchor": "",
+      "navLabel": "",
+      "theme": "purple",
+      "icon": "",
+      "config": {
+        "groupId": "line-b"
+      }
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "title": "常見問題 FAQ",
+      "enabled": false,
+      "position": 50,
+      "anchor": "faq",
+      "navLabel": "常見問題",
+      "theme": "indigo",
+      "icon": "❓",
+      "config": {
+        "description": ""
+      }
+    },
+    {
+      "id": "history",
+      "type": "service-history",
+      "title": "服務歷史記錄",
+      "enabled": false,
+      "position": 60,
+      "anchor": "history",
+      "navLabel": "服務記錄",
+      "theme": "indigo",
+      "icon": "🕘",
+      "config": {
+        "limit": 10,
+        "description": ""
+      }
+    }
+  ]
+}
