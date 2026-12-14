@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:39:28.663Z",
+  "updatedAt": "2026-12-14T01:43:18.892Z",
   "groups": [
     {
       "id": "line-a",
@@ -83,11 +83,11 @@
       "description": "與線路 A 為互相備援關係，用法相同，若線路 A 無法使用可改用以下連結：",
       "tip": "",
       "warning": "",
-      "status": "unknown",
+      "status": "normal",
       "statusNote": "",
-      "statusUpdatedAt": null,
+      "statusUpdatedAt": "2026-12-14T01:43:18.892Z",
       "createdAt": "2026-12-06T00:00:00.000Z",
-      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "updatedAt": "2026-12-14T01:43:18.892Z",
       "enabled": true,
       "visible": true,
       "order": 20,
