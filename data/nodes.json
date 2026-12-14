@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-14T01:39:28.663Z",
   "groups": [
     {
       "id": "line-a",
@@ -13,11 +13,11 @@
       "description": "請依據客戶端類型選擇適用版本：",
       "tip": "💡 本站提供 A、B 兩套節點線路作為互相備援，若其中一套速度不穩或無法連線，可直接切換使用另一套，內容與用法完全相同。",
       "warning": "⚠️ 本站僅提供節點公益分享，不保證連線穩定性、速度或串流平台解鎖能力，請理性使用。",
-      "status": "unknown",
+      "status": "normal",
       "statusNote": "",
-      "statusUpdatedAt": null,
+      "statusUpdatedAt": "2026-12-14T01:39:28.663Z",
       "createdAt": "2026-12-06T00:00:00.000Z",
-      "updatedAt": "2026-12-06T00:00:00.000Z",
+      "updatedAt": "2026-12-14T01:39:28.663Z",
       "enabled": true,
       "visible": true,
       "order": 10,
@@ -58,7 +58,7 @@
           "id": "vless2",
           "name": "VLESS 節點訂閱",
           "clients": "",
-          "url": "https://vless.pykgpp.dpdns.org/48869bb7-60ba-46a6-b0ab-60474ed6e6e5?sub",
+          "url": "https://vless.pykgpp.dpdns.org/sub?token=3c901d053c307a802e7af1f56f4157d8",
           "enabled": true,
           "order": 50
         },
